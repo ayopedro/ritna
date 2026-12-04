@@ -18,7 +18,7 @@ import { verifyOrderPayment } from '@/app/lib/payments/verify-order-payment';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
-  title: 'Your order payment — RITNA',
+  title: 'Your order payment',
   robots: { index: false, follow: false },
 };
 
