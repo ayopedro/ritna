@@ -318,31 +318,17 @@ export const feedbackStatusEnum = pgEnum('feedback_status', [
   'hidden',
 ]);
 
-/** One-time links emailed to buyers so they can leave feedback without an account. */
-export const feedbackTokens = pgTable(
-  'feedback_tokens',
-  {
-    tokenHash: varchar('token_hash', { length: 64 }).primaryKey(),
-    customerId: uuid('customer_id')
-      .notNull()
-      .references(() => customers.id, { onDelete: 'cascade' }),
-    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
-    createdAt: timestamp('created_at', { withTimezone: true })
-      .defaultNow()
-      .notNull(),
-  },
-  (table) => [index('feedback_tokens_customer_id_idx').on(table.customerId)],
-);
-
-/** Buyer feedback: one entry per customer; editing it sends it back for approval. */
+/**
+ * Reader reviews. Anyone can submit; nothing is public until an admin approves it.
+ * customerId is set when the email given matches a customer with a paid order
+ * (shown as "Verified buyer").
+ */
 export const feedback = pgTable(
   'feedback',
   {
     id: uuid('id').primaryKey().defaultRandom(),
-    customerId: uuid('customer_id')
-      .notNull()
-      .unique()
-      .references(() => customers.id, { onDelete: 'cascade' }),
+    customerId: uuid('customer_id').references(() => customers.id, { onDelete: 'set null' }),
+    email: varchar('email', { length: 255 }),
     rating: integer('rating').notNull(),
     comment: text('comment').notNull(),
     displayName: varchar('display_name', { length: 80 }).notNull(),
@@ -358,6 +344,8 @@ export const feedback = pgTable(
   (table) => [
     check('feedback_rating_range', sql`${table.rating} between 1 and 5`),
     index('feedback_status_idx').on(table.status),
+    index('feedback_customer_id_idx').on(table.customerId),
+    index('feedback_email_created_at_idx').on(table.email, table.createdAt),
   ],
 );
 

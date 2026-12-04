@@ -34,7 +34,7 @@ export function Reviews({ buyerFeedback, earlyReviews }: Pick<LandingData, 'buye
             <p className='flex items-center gap-3 rounded-full border border-ink/10 bg-white px-4 py-2 text-sm text-slate-600 shadow-sm'>
               <Stars rating={Math.round(average)} />
               <span>
-                <span className='font-semibold text-ink'>{average.toFixed(1)}</span> from verified buyers
+                <span className='font-semibold text-ink'>{average.toFixed(1)} </span>from readers
               </span>
             </p>
           )}
@@ -48,10 +48,12 @@ export function Reviews({ buyerFeedback, earlyReviews }: Pick<LandingData, 'buye
                 <p className='mt-5 flex-1 font-serif text-xl leading-relaxed text-ink'>&ldquo;{item.comment}&rdquo;</p>
                 <p className='mt-6 flex items-center gap-2 text-sm'>
                   <span className='font-semibold text-ink'>{item.displayName}</span>
-                  <span className='inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700'>
-                    <BadgeCheck aria-hidden className='h-3.5 w-3.5' />
-                    Verified buyer
-                  </span>
+                  {item.verified && (
+                    <span className='inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700'>
+                      <BadgeCheck aria-hidden className='h-3.5 w-3.5' />
+                      Verified buyer
+                    </span>
+                  )}
                 </p>
               </li>
             ))}

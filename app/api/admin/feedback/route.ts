@@ -1,4 +1,4 @@
-import { count, desc, eq } from 'drizzle-orm';
+import { count, desc, eq, sql } from 'drizzle-orm';
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { withApi } from '@/app/lib/api/handler';
@@ -22,12 +22,12 @@ export const GET = withApi(
           status: feedback.status,
           createdAt: feedback.createdAt,
           updatedAt: feedback.updatedAt,
-          email: customers.email,
-          firstName: customers.firstName,
-          lastName: customers.lastName,
+          email: feedback.email,
+          verified: sql<boolean>`${feedback.customerId} is not null`,
+          customerName: sql<string | null>`nullif(trim(concat_ws(' ', ${customers.firstName}, ${customers.lastName})), '')`,
         })
         .from(feedback)
-        .innerJoin(customers, eq(feedback.customerId, customers.id))
+        .leftJoin(customers, eq(feedback.customerId, customers.id))
         .where(eq(feedback.status, status))
         .orderBy(desc(feedback.updatedAt))
         .limit(100),
