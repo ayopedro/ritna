@@ -157,3 +157,10 @@ export const adminRecordsQuerySchema = z
       ).includes(query.sort),
     { message: 'Invalid sort column.' },
   );
+
+export const adminOverviewQuerySchema = z.object({
+  days: z.coerce
+    .number()
+    .pipe(z.union([z.literal(7), z.literal(30), z.literal(90)]))
+    .default(30),
+});

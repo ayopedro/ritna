@@ -17,10 +17,54 @@ export interface BookSlide {
   alt: string;
 }
 
+export type AdminRangeDays = 7 | 30 | 90;
+export type AdminPaymentStatus = 'pending' | 'succeeded' | 'failed' | 'canceled';
+
+export interface AdminTimelinePoint {
+  date: string;
+  orders: number;
+  revenue: number;
+  signups: number;
+}
+
+export interface AdminPeriodTotals {
+  orders: number;
+  revenue: number;
+  signups: number;
+}
+
+export interface AdminRecentOrder {
+  id: string;
+  reference: string;
+  firstName: string;
+  lastName: string;
+  amount: number;
+  paymentStatus: AdminPaymentStatus;
+  createdAt: string | null;
+}
+
+export interface AdminTopBook {
+  id: string;
+  title: string;
+  type: string;
+  copies: number;
+  revenue: number;
+}
+
+/** Analytics fields are optional so older/partial payloads still render. */
 export interface AdminStats {
   orderCount: number;
   waitlistCount: number;
   reviewCount: number;
+  totalOrders?: number;
+  revenue?: number;
+  copiesSold?: number;
+  paymentBreakdown?: Partial<Record<AdminPaymentStatus, number>>;
+  waitlistByCategory?: Partial<Record<'civilian' | 'military', number>>;
+  range?: { days: AdminRangeDays; current: AdminPeriodTotals; previous: AdminPeriodTotals };
+  timeline?: AdminTimelinePoint[];
+  recentOrders?: AdminRecentOrder[];
+  topBooks?: AdminTopBook[];
 }
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

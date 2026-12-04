@@ -4,9 +4,15 @@ import { useMemo } from 'react';
 import type { ColumnDef } from '@tanstack/react-table';
 import type { AdminOrderRow, AdminWaitlistRow } from '@/app/lib/types';
 import { AdminDataTable } from './data-table';
+import { Avatar, CategoryBadge, OrderStatusBadge, PaymentBadge, formatDate } from './ui';
 
-function formatDate(date: string | null) {
-  return date ? new Date(date).toLocaleDateString('en-GB') : '—';
+function Person({ name }: { name: string }) {
+  return (
+    <span className='flex items-center gap-2.5'>
+      <Avatar name={name} className='h-7 w-7 text-[11px]' />
+      <span className='font-medium text-slate-900'>{name}</span>
+    </span>
+  );
 }
 
 export function AdminTables() {
@@ -16,7 +22,7 @@ export function AdminTables() {
         accessorKey: 'reference',
         header: 'Order',
         cell: ({ row }) => (
-          <span title={row.original.id} className='font-mono text-xs'>
+          <span title={row.original.id} className='whitespace-nowrap rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-700'>
             {row.original.reference}
           </span>
         ),
@@ -25,6 +31,7 @@ export function AdminTables() {
         id: 'customer',
         accessorFn: (row) => `${row.firstName} ${row.lastName}`,
         header: 'Customer',
+        cell: ({ getValue }) => <Person name={String(getValue())} />,
       },
       { accessorKey: 'email', header: 'Email' },
       {
@@ -36,23 +43,19 @@ export function AdminTables() {
       {
         accessorKey: 'status',
         header: 'Order status',
-        cell: ({ row }) => (
-          <span className='capitalize'>{row.original.status}</span>
-        ),
+        cell: ({ row }) => <OrderStatusBadge status={row.original.status} />,
       },
       {
         id: 'payment',
         accessorFn: (row) =>
           row.paymentStatus === 'succeeded' ? 'Paid' : row.paymentStatus,
         header: 'Payment status',
-        cell: ({ getValue }) => (
-          <span className='capitalize'>{String(getValue())}</span>
-        ),
+        cell: ({ row }) => <PaymentBadge status={row.original.paymentStatus} />,
       },
       {
         accessorKey: 'createdAt',
         header: 'Placed',
-        cell: ({ row }) => formatDate(row.original.createdAt),
+        cell: ({ row }) => <span className='whitespace-nowrap'>{formatDate(row.original.createdAt)}</span>,
       },
     ],
     [],
@@ -61,8 +64,9 @@ export function AdminTables() {
     () => [
       {
         id: 'name',
-        accessorFn: (row) => `${row.firstName} ${row.lastName ?? ''}`,
+        accessorFn: (row) => `${row.firstName} ${row.lastName ?? ''}`.trim(),
         header: 'Name',
+        cell: ({ getValue }) => <Person name={String(getValue())} />,
       },
       { accessorKey: 'email', header: 'Email' },
       {
@@ -73,14 +77,12 @@ export function AdminTables() {
       {
         accessorKey: 'category',
         header: 'Category',
-        cell: ({ row }) => (
-          <span className='capitalize'>{row.original.category}</span>
-        ),
+        cell: ({ row }) => <CategoryBadge category={row.original.category} />,
       },
       {
         accessorKey: 'createdAt',
         header: 'Joined',
-        cell: ({ row }) => formatDate(row.original.createdAt),
+        cell: ({ row }) => <span className='whitespace-nowrap'>{formatDate(row.original.createdAt)}</span>,
       },
     ],
     [],
