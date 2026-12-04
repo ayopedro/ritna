@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Check, EyeOff, MessageSquareHeart, Star, Undo2 } from 'lucide-react';
+import { BadgeCheck, Check, EyeOff, MessageSquareHeart, Star, Undo2 } from 'lucide-react';
 import { cn } from '@/app/lib/utils';
 import { Card, CardHeader, Skeleton, timeAgo } from './ui';
 
@@ -14,9 +14,9 @@ type FeedbackRow = {
   displayName: string;
   status: Status;
   updatedAt: string;
-  email: string;
-  firstName: string;
-  lastName: string;
+  email: string | null;
+  verified: boolean;
+  customerName: string | null;
 };
 
 const TABS: { key: Status; label: string }[] = [
@@ -75,7 +75,7 @@ export function AdminFeedback() {
         <CardHeader
           icon={<MessageSquareHeart aria-hidden className='h-4.5 w-4.5' />}
           title='Reader feedback'
-          description='From verified buyers. Approved feedback appears on the landing page.'
+          description='Anyone can leave a review. Approved reviews appear on the landing page; "Paid order" ones get a Verified buyer badge.'
         />
         <div role='group' aria-label='Feedback status' className='inline-flex max-w-full overflow-x-auto rounded-xl bg-slate-100 p-1 text-sm'>
           {TABS.map((tab) => (
@@ -129,8 +129,15 @@ export function AdminFeedback() {
                 <span className='text-xs text-slate-500'>· {timeAgo(row.updatedAt)}</span>
               </div>
               <p className='mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-700'>{row.comment}</p>
-              <p className='mt-2 truncate text-xs text-slate-500'>
-                {row.firstName} {row.lastName} · {row.email}
+              <p className='mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500'>
+                {row.verified ? (
+                  <span className='inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 font-medium text-emerald-700 ring-1 ring-emerald-600/20'>
+                    <BadgeCheck aria-hidden className='h-3.5 w-3.5' /> Paid order{row.customerName ? ` · ${row.customerName}` : ''}
+                  </span>
+                ) : (
+                  <span className='rounded-full bg-slate-100 px-2 py-0.5 font-medium text-slate-600'>No matching order</span>
+                )}
+                <span className='truncate'>{row.email ?? 'No email given'}</span>
               </p>
             </div>
             <div className='flex shrink-0 gap-2'>
