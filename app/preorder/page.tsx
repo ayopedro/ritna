@@ -52,10 +52,10 @@ export function Preorder() {
           Back to home
         </Link>
         <h1 className='mb-3 text-3xl font-medium tracking-tight sm:text-4xl'>
-          Reserve your copy of RITNA before launch day
+          Grab your copy of RITNA
         </h1>
         <p className='mb-8 text-slate-500'>
-          Choose your book, tell us where to send it, and secure your pre-order.
+          Choose your edition, tell us where to send it, and pay securely online.
         </p>
 
         <div className='grid gap-10 lg:grid-cols-2'>

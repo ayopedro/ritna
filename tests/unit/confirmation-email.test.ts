@@ -43,7 +43,7 @@ test('confirmation includes order details and excludes a delivery timeline', () 
   ])
     expect(payload.text).toContain(value);
   for (const value of [
-    'Preorder confirmed',
+    'Order confirmed',
     'RITNA Hardcover × 2',
     'NGN 70,000',
     '1 Main Street',

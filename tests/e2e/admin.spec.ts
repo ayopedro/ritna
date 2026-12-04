@@ -5,7 +5,7 @@ test('admin page redirects to login and private APIs reject anonymous requests',
   await page.goto('/admin');
   await expect(page).toHaveURL(/\/admin\/login$/);
   await expect(page.getByRole('heading', { name: 'Admin login' })).toBeVisible();
-  for (const endpoint of ['/api/admin/overview', '/api/admin/records', '/api/customers', '/api/orders', '/api/payments']) {
+  for (const endpoint of ['/api/admin/overview', '/api/admin/records', '/api/admin/feedback', '/api/customers', '/api/orders', '/api/payments']) {
     expect((await request.get(endpoint)).status()).toBe(401);
   }
 });
@@ -44,7 +44,7 @@ test('book controls save price and availability', async ({ page, context }) => {
     await dialog.getByRole('textbox', { name: 'Description' }).fill('Updated description');
     await dialog.getByRole('combobox', { name: 'Edition' }).selectOption('softcover');
     await dialog.getByRole('spinbutton', { name: 'Price' }).fill('42000');
-    await page.getByRole('checkbox', { name: 'Available for preorder' }).uncheck();
+    await page.getByRole('checkbox', { name: 'Available to order' }).uncheck();
     await page.getByRole('button', { name: 'Save changes' }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Book details saved.' })).toBeVisible();
     await expect(page.getByRole('table', { name: 'Books' }).getByText('Unavailable', { exact: true })).toBeVisible();

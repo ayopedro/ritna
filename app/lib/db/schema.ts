@@ -311,3 +311,52 @@ export const adminSessions = pgTable('admin_sessions', {
   adminId: uuid('admin_id').notNull().references(() => adminUsers.id, { onDelete: 'cascade' }),
   expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
 });
+
+export const feedbackStatusEnum = pgEnum('feedback_status', [
+  'pending',
+  'approved',
+  'hidden',
+]);
+
+/** One-time links emailed to buyers so they can leave feedback without an account. */
+export const feedbackTokens = pgTable(
+  'feedback_tokens',
+  {
+    tokenHash: varchar('token_hash', { length: 64 }).primaryKey(),
+    customerId: uuid('customer_id')
+      .notNull()
+      .references(() => customers.id, { onDelete: 'cascade' }),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [index('feedback_tokens_customer_id_idx').on(table.customerId)],
+);
+
+/** Buyer feedback: one entry per customer; editing it sends it back for approval. */
+export const feedback = pgTable(
+  'feedback',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    customerId: uuid('customer_id')
+      .notNull()
+      .unique()
+      .references(() => customers.id, { onDelete: 'cascade' }),
+    rating: integer('rating').notNull(),
+    comment: text('comment').notNull(),
+    displayName: varchar('display_name', { length: 80 }).notNull(),
+    status: feedbackStatusEnum('status').default('pending').notNull(),
+    reviewedAt: timestamp('reviewed_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [
+    check('feedback_rating_range', sql`${table.rating} between 1 and 5`),
+    index('feedback_status_idx').on(table.status),
+  ],
+);

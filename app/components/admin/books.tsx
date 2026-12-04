@@ -47,7 +47,7 @@ function BookEditor({ book, onSaved, onClose }: { book: Book; onSaved: () => voi
         <label className='block text-sm font-medium text-slate-700'>Price (NGN, whole naira)<input type='number' required min={available ? 1 : 0} max={2147483647} step={1} value={price} onChange={(event) => setPrice(event.target.value)} className={fieldClass} /></label>
       </div>
       <label className='block text-sm font-medium text-slate-700'>Cover image<input maxLength={255} placeholder='/assets/cover.jpg or https://…' value={image} onChange={(event) => setImage(event.target.value)} className={fieldClass} /></label>
-      <label className='flex items-center gap-3 rounded-xl border border-slate-200 p-3 text-sm font-medium text-slate-700'><input type='checkbox' className='h-4 w-4 accent-blue-600' checked={available} onChange={(event) => setAvailable(event.target.checked)} />Available for preorder</label>
+      <label className='flex items-center gap-3 rounded-xl border border-slate-200 p-3 text-sm font-medium text-slate-700'><input type='checkbox' className='h-4 w-4 accent-blue-600' checked={available} onChange={(event) => setAvailable(event.target.checked)} />Available to order</label>
       {error && <p role='alert' className='text-sm text-red-700'>{error}</p>}
       <div className='flex justify-end gap-3 border-t border-slate-100 pt-4'>
         <button type='button' disabled={saving} onClick={onClose} className='rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium hover:bg-slate-50'>Cancel</button>
@@ -80,7 +80,7 @@ export function AdminBooks() {
         <span className='grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-600'><Library aria-hidden className='h-4.5 w-4.5' /></span>
         <div>
           <h2 className='text-base font-semibold tracking-tight'>Books</h2>
-          <p className='mt-0.5 text-sm text-slate-500'>{isLoading ? 'Loading catalogue…' : `${books.length} ${books.length === 1 ? 'edition' : 'editions'} · ${availableCount} open for preorder`}</p>
+          <p className='mt-0.5 text-sm text-slate-500'>{isLoading ? 'Loading catalogue…' : `${books.length} ${books.length === 1 ? 'edition' : 'editions'} · ${availableCount} on sale`}</p>
         </div>
       </div>
     </div>

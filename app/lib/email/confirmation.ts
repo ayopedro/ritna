@@ -34,9 +34,9 @@ export function buildConfirmationEmail(
     <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 18px">
       <tr><td bgcolor="${c.successTint}" style="background:${c.successTint};border-radius:999px;padding:6px 12px;font-family:${FONT_STACK};font-size:13px;font-weight:700;color:${c.success}">&#10003;&nbsp; Payment received</td></tr>
     </table>
-    <h1 style="margin:0 0 12px;font-family:${FONT_STACK};font-size:28px;line-height:34px;font-weight:700;letter-spacing:-0.02em;color:${c.ink}">Preorder confirmed</h1>
+    <h1 style="margin:0 0 12px;font-family:${FONT_STACK};font-size:28px;line-height:34px;font-weight:700;letter-spacing:-0.02em;color:${c.ink}">Order confirmed</h1>
     <p style="margin:0 0 8px;font-size:16px;line-height:26px;color:${c.body}">Hello ${escapeHtml(order.shippingFullName)},</p>
-    <p style="margin:0 0 28px;font-size:16px;line-height:26px;color:${c.body}">Your payment is confirmed. Thank you for preordering RITNA.</p>
+    <p style="margin:0 0 28px;font-size:16px;line-height:26px;color:${c.body}">Your payment is confirmed. Thank you for ordering RITNA.</p>
 
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="${c.panel}" style="background:${c.panel};border:1px solid ${c.hairline};border-radius:14px;margin:0 0 28px">
       <tr>
@@ -68,11 +68,11 @@ export function buildConfirmationEmail(
     from,
     to: [order.shippingEmail],
     reply_to: support,
-    subject: `Your RITNA preorder ${order.reference} is confirmed`,
+    subject: `Your RITNA order ${order.reference} is confirmed`,
     text: [
       `Hello ${order.shippingFullName},`,
       '',
-      'Your payment is confirmed. Thank you for preordering RITNA.',
+      'Your payment is confirmed. Thank you for ordering RITNA.',
       `Order reference: ${order.reference}`,
       '',
       ...items.map(
@@ -93,7 +93,7 @@ export function buildConfirmationEmail(
       .filter((line) => line !== null && line !== undefined)
       .join('\n'),
     html: renderEmail({
-      title: 'Preorder confirmed',
+      title: 'Order confirmed',
       preheader: `Payment received for ${order.reference}. Here is your order summary.`,
       body,
       footer: `<p style="margin:0">Need help with your order? Reply to this email or contact <a href="mailto:${escapeHtml(support)}" style="color:${c.brand};text-decoration:none;font-weight:600">${escapeHtml(support)}</a>.</p>`,

@@ -8,6 +8,7 @@ import {
   LayoutDashboard,
   ListChecks,
   LogOut,
+  MessageSquareHeart,
   MessageSquareQuote,
   Package,
   RefreshCw,
@@ -18,6 +19,7 @@ import {
 } from 'lucide-react';
 import { AdminBooks } from '@/app/components/admin/books';
 import { AdminTables } from '@/app/components/admin/tables';
+import { AdminFeedback } from '@/app/components/admin/feedback';
 import { StatCard } from '@/app/components/admin/stat-card';
 import { TrendChart } from '@/app/components/admin/trend-chart';
 import { AudienceBreakdown, PaymentBreakdown, RecentOrders, TopBooks } from '@/app/components/admin/insights';
@@ -29,6 +31,7 @@ import { cn } from '@/app/lib/utils';
 const NAV = [
   { id: 'overview', label: 'Overview', Icon: LayoutDashboard },
   { id: 'books', label: 'Books', Icon: BookOpen },
+  { id: 'feedback', label: 'Feedback', Icon: MessageSquareHeart },
   { id: 'orders', label: 'Orders', Icon: ShoppingBag },
   { id: 'customers', label: 'Customers', Icon: UserRound },
   { id: 'waitlist', label: 'Waitlist', Icon: ListChecks },
@@ -276,6 +279,8 @@ export default function AdminPage() {
           </div>
 
           <AdminBooks />
+
+          <AdminFeedback />
 
           {data && <AdminTables />}
 

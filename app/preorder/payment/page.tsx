@@ -18,7 +18,7 @@ import { verifyOrderPayment } from '@/app/lib/payments/verify-order-payment';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
-  title: 'Your preorder payment — RITNA',
+  title: 'Your order payment — RITNA',
   robots: { index: false, follow: false },
 };
 
@@ -27,7 +27,7 @@ const statuses = {
     label: 'Payment confirmed',
     title: "You're part of the story.",
     message:
-      'Thank you for preordering RITNA. Your payment is confirmed, and your preorder is secured.',
+      'Thank you for ordering RITNA. Your payment is confirmed, and your order is secured.',
     detail: 'Keep your payment reference for any questions about your order.',
     icon: CircleCheck,
     colors: 'bg-emerald-50 text-emerald-700 ring-emerald-100',
@@ -45,7 +45,7 @@ const statuses = {
     label: 'Payment unsuccessful',
     title: "Let's get this sorted.",
     message:
-      "The payment provider reports that this payment was unsuccessful. Your preorder payment hasn't been confirmed.",
+      "The payment provider reports that this payment was unsuccessful. Your order payment hasn't been confirmed.",
     detail:
       'Contact us with your payment reference for help retrying. If you were debited, mention that in your message.',
     icon: TriangleAlert,
@@ -65,7 +65,7 @@ const statuses = {
     label: 'Reference unavailable',
     title: "We can't find your reference.",
     message:
-      'This page needs a valid payment reference to check your preorder.',
+      'This page needs a valid payment reference to check your order.',
     detail:
       "Open the link you received after checkout. If you've already paid, contact us before making another payment.",
     icon: TriangleAlert,
@@ -102,9 +102,9 @@ export default async function PaymentResult({
     ? `Order reference: ${orderReference}`
     : reference.success
       ? `Payment reference: ${reference.data}`
-      : 'I need help locating my preorder payment reference.';
+      : 'I need help locating my order payment reference.';
   const supportHref = supportEmail
-    ? `mailto:${supportEmail}?subject=${encodeURIComponent('RITNA preorder payment')}&body=${encodeURIComponent(supportReference)}`
+    ? `mailto:${supportEmail}?subject=${encodeURIComponent('RITNA order payment')}&body=${encodeURIComponent(supportReference)}`
     : null;
   const focus =
     'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700';
@@ -123,7 +123,7 @@ export default async function PaymentResult({
           href='/preorder'
           className={`inline-flex items-center gap-2 text-xs font-medium text-slate-600 hover:text-slate-950 sm:text-sm ${focus}`}
         >
-          <ArrowLeft aria-hidden='true' size={16} /> Back to preorder
+          <ArrowLeft aria-hidden='true' size={16} /> Back to order
         </Link>
       </header>
 
@@ -220,7 +220,7 @@ export default async function PaymentResult({
                 href={status === 'confirmed' ? '/' : '/preorder'}
                 className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800 ${focus}`}
               >
-                {status === 'confirmed' ? 'Back to home' : 'Back to preorder'}{' '}
+                {status === 'confirmed' ? 'Back to home' : 'Back to order'}{' '}
                 <ArrowRight aria-hidden='true' size={16} />
               </Link>
             )}
