@@ -15,7 +15,7 @@ export function MobileCart({
 }: MobileCartProps) {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
-      <div className='fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-paper/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-lg backdrop-blur lg:hidden'>
+      <div className='fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-paper px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-lg lg:hidden'>
         <Dialog.Trigger asChild>
           <button
             type='button'
