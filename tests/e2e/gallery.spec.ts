@@ -48,13 +48,14 @@ test('admin uploads a photo, it appears in the public gallery, and deleting remo
   }
 });
 
-test('gallery uploads reject non-JPEG bytes and missing consent', async ({ context }) => {
+test('gallery uploads reject non-JPEG bytes and missing consent', async ({ context, baseURL }) => {
   const cleanup = await adminSession(context);
   try {
     const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0, 0, 0, 0]);
     const fields = { album: 'E2E', width: '10', height: '10' };
     const file = (name: string) => ({ name, mimeType: 'image/jpeg', buffer: png });
-    const headers = { origin: 'http://localhost:3100' };
+    // Admin mutations must come from the app's own origin.
+    const headers = { origin: new URL(baseURL!).origin };
     const noConsent = await context.request.post('/api/admin/gallery', { headers, multipart: { ...fields, full: file('a.jpg'), thumb: file('b.jpg') } });
     expect(noConsent.status()).toBe(400);
     const notJpeg = await context.request.post('/api/admin/gallery', { headers, multipart: { ...fields, consent: 'true', full: file('a.jpg'), thumb: file('b.jpg') } });
