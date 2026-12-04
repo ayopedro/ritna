@@ -8,6 +8,7 @@ const LINKS = [
   { href: '/#story', label: 'The story' },
   { href: '/#author', label: 'Author' },
   { href: '/#reviews', label: 'Reviews' },
+  { href: '/gallery', label: 'Gallery' },
   { href: '/feedback', label: 'Leave feedback' },
 ];
 
@@ -23,11 +24,18 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
-        scrolled || open ? 'border-b border-white/10 bg-ink/85 backdrop-blur-xl' : 'bg-transparent'
-      }`}
-    >
+    <header className='fixed inset-x-0 top-0 z-40'>
+      {/*
+        A solid layer that fades in, with no backdrop-filter: Safari/WebKit
+        renders a blurred translucent bar as see-through, so content showed
+        through the header on iPhones.
+      */}
+      <div
+        aria-hidden
+        className={`absolute inset-0 -z-10 border-b border-white/10 bg-ink shadow-lg shadow-black/20 transition-opacity duration-300 ${
+          scrolled || open ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
       <div className='mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8'>
         <Link href='/' className='font-display text-lg font-semibold tracking-[0.18em] text-white' onClick={() => setOpen(false)}>
           RITNA

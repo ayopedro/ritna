@@ -5,7 +5,7 @@ test('admin page redirects to login and private APIs reject anonymous requests',
   await page.goto('/admin');
   await expect(page).toHaveURL(/\/admin\/login$/);
   await expect(page.getByRole('heading', { name: 'Admin login' })).toBeVisible();
-  for (const endpoint of ['/api/admin/overview', '/api/admin/records', '/api/admin/feedback', '/api/customers', '/api/orders', '/api/payments']) {
+  for (const endpoint of ['/api/admin/overview', '/api/admin/records', '/api/admin/feedback', '/api/admin/gallery', '/api/customers', '/api/orders', '/api/payments']) {
     expect((await request.get(endpoint)).status()).toBe(401);
   }
 });

@@ -360,3 +360,23 @@ export const feedback = pgTable(
     index('feedback_status_idx').on(table.status),
   ],
 );
+
+/** Gallery photos. The files live in object storage under gallery/{id}/{full,thumb}.jpg. */
+export const galleryImages = pgTable(
+  'gallery_images',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    album: varchar('album', { length: 60 }).notNull(),
+    caption: varchar('caption', { length: 200 }),
+    width: integer('width').notNull(),
+    height: integer('height').notNull(),
+    sizeBytes: integer('size_bytes').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [index('gallery_images_album_idx').on(table.album), index('gallery_images_created_at_idx').on(table.createdAt)],
+);

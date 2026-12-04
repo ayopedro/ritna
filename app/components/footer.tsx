@@ -12,6 +12,7 @@ export function Footer() {
           <Link href='/preorder' className='hover:text-white'>Grab your copy</Link>
           <Link href='/#story' className='hover:text-white'>The story</Link>
           <Link href='/#author' className='hover:text-white'>Author</Link>
+          <Link href='/gallery' className='hover:text-white'>Gallery</Link>
           <Link href='/feedback' className='hover:text-white'>Leave feedback</Link>
         </nav>
         <p>© {new Date().getFullYear()} Olufemi Akinwunmi. All rights reserved.</p>

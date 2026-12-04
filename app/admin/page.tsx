@@ -8,6 +8,7 @@ import {
   LayoutDashboard,
   ListChecks,
   LogOut,
+  Images,
   MessageSquareHeart,
   MessageSquareQuote,
   Package,
@@ -20,6 +21,7 @@ import {
 import { AdminBooks } from '@/app/components/admin/books';
 import { AdminTables } from '@/app/components/admin/tables';
 import { AdminFeedback } from '@/app/components/admin/feedback';
+import { AdminGallery } from '@/app/components/admin/gallery';
 import { StatCard } from '@/app/components/admin/stat-card';
 import { TrendChart } from '@/app/components/admin/trend-chart';
 import { AudienceBreakdown, PaymentBreakdown, RecentOrders, TopBooks } from '@/app/components/admin/insights';
@@ -32,6 +34,7 @@ const NAV = [
   { id: 'overview', label: 'Overview', Icon: LayoutDashboard },
   { id: 'books', label: 'Books', Icon: BookOpen },
   { id: 'feedback', label: 'Feedback', Icon: MessageSquareHeart },
+  { id: 'gallery', label: 'Gallery', Icon: Images },
   { id: 'orders', label: 'Orders', Icon: ShoppingBag },
   { id: 'customers', label: 'Customers', Icon: UserRound },
   { id: 'waitlist', label: 'Waitlist', Icon: ListChecks },
@@ -122,7 +125,7 @@ export default function AdminPage() {
 
       <div className='lg:pl-64'>
         {/* Top bar */}
-        <header className='sticky top-0 z-20 border-b border-slate-200/70 bg-white/80 backdrop-blur-xl'>
+        <header className='sticky top-0 z-20 border-b border-slate-200/70 bg-white'>
           <div className='mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8'>
             <div className='flex items-center gap-2 lg:hidden'>
               <span className='grid h-8 w-8 place-items-center rounded-lg bg-linear-to-br from-blue-600 to-indigo-600 text-xs font-bold text-white'>R</span>
@@ -281,6 +284,8 @@ export default function AdminPage() {
           <AdminBooks />
 
           <AdminFeedback />
+
+          <AdminGallery />
 
           {data && <AdminTables />}
 
