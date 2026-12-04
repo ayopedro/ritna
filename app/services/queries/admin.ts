@@ -1,18 +1,15 @@
 
 import { API_ENDPOINTS, QUERY_KEYS } from "@/lib/constants";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
-export const useGetAdminStats = <T>() => {
+export const useGetAdminStats = <T>(days: 7 | 30 | 90 = 30) => {
   return useQuery({
-    queryKey: QUERY_KEYS.adminStats,
-    queryFn: async () => {
-      const res = await fetch(API_ENDPOINTS.adminOverview, {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      });
-
+    queryKey: [...QUERY_KEYS.adminStats, days],
+    placeholderData: keepPreviousData,
+    queryFn: async ({ signal }) => {
+      // The default range uses the bare endpoint so it stays cache-friendly.
+      const url = days === 30 ? API_ENDPOINTS.adminOverview : `${API_ENDPOINTS.adminOverview}?days=${days}`;
+      const res = await fetch(url, { signal });
       if (!res.ok) {
         throw new Error('Failed to fetch admin stats');
       }
