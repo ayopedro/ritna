@@ -18,7 +18,7 @@ import { verifyOrderPayment } from '@/app/lib/payments/verify-order-payment';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
-  title: 'Your preorder payment — RITNA',
+  title: 'Your order payment',
   robots: { index: false, follow: false },
 };
 
@@ -27,7 +27,7 @@ const statuses = {
     label: 'Payment confirmed',
     title: "You're part of the story.",
     message:
-      'Thank you for preordering RITNA. Your payment is confirmed, and your preorder is secured.',
+      'Thank you for ordering RITNA. Your payment is confirmed, and your order is secured.',
     detail: 'Keep your payment reference for any questions about your order.',
     icon: CircleCheck,
     colors: 'bg-emerald-50 text-emerald-700 ring-emerald-100',
@@ -45,7 +45,7 @@ const statuses = {
     label: 'Payment unsuccessful',
     title: "Let's get this sorted.",
     message:
-      "The payment provider reports that this payment was unsuccessful. Your preorder payment hasn't been confirmed.",
+      "The payment provider reports that this payment was unsuccessful. Your order payment hasn't been confirmed.",
     detail:
       'Contact us with your payment reference for help retrying. If you were debited, mention that in your message.',
     icon: TriangleAlert,
@@ -65,7 +65,7 @@ const statuses = {
     label: 'Reference unavailable',
     title: "We can't find your reference.",
     message:
-      'This page needs a valid payment reference to check your preorder.',
+      'This page needs a valid payment reference to check your order.',
     detail:
       "Open the link you received after checkout. If you've already paid, contact us before making another payment.",
     icon: TriangleAlert,
@@ -102,38 +102,38 @@ export default async function PaymentResult({
     ? `Order reference: ${orderReference}`
     : reference.success
       ? `Payment reference: ${reference.data}`
-      : 'I need help locating my preorder payment reference.';
+      : 'I need help locating my order payment reference.';
   const supportHref = supportEmail
-    ? `mailto:${supportEmail}?subject=${encodeURIComponent('RITNA preorder payment')}&body=${encodeURIComponent(supportReference)}`
+    ? `mailto:${supportEmail}?subject=${encodeURIComponent('RITNA order payment')}&body=${encodeURIComponent(supportReference)}`
     : null;
   const focus =
-    'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700';
+    'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass-deep';
 
   return (
-    <main className='min-h-screen bg-[#f5f6f8] px-4 py-6 text-slate-900 sm:px-8 sm:py-10 lg:px-12'>
+    <main className='min-h-screen bg-paper px-4 py-6 text-ink sm:px-8 sm:py-10 lg:px-12'>
       <header className='mx-auto mb-8 flex max-w-6xl items-center justify-between sm:mb-12'>
         <Link
           href='/'
           aria-label='RITNA home'
-          className={`text-xl font-extrabold tracking-[0.18em] ${focus}`}
+          className={`font-display text-xl font-semibold tracking-[0.18em] ${focus}`}
         >
-          RITNA<span className='text-blue-600'>.</span>
+          RITNA<span className='text-brass-deep'>.</span>
         </Link>
         <Link
           href='/preorder'
           className={`inline-flex items-center gap-2 text-xs font-medium text-slate-600 hover:text-slate-950 sm:text-sm ${focus}`}
         >
-          <ArrowLeft aria-hidden='true' size={16} /> Back to preorder
+          <ArrowLeft aria-hidden='true' size={16} /> Back to order
         </Link>
       </header>
 
-      <div className='mx-auto grid max-w-6xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_24px_80px_-40px_rgba(15,23,42,0.3)] lg:min-h-160 lg:grid-cols-[0.9fr_1.1fr]'>
-        <aside className='relative flex flex-col overflow-hidden bg-[#0c2737] px-7 py-8 text-white sm:px-10 lg:py-12'>
+      <div className='mx-auto grid max-w-6xl overflow-hidden rounded-3xl bg-white shadow-[0_24px_80px_-40px_rgba(11,18,32,0.45)] ring-1 ring-ink/5 lg:min-h-160 lg:grid-cols-[0.9fr_1.1fr]'>
+        <aside className='relative flex flex-col overflow-hidden bg-ink px-7 py-8 text-white sm:px-10 lg:py-12'>
           <div
             aria-hidden='true'
-            className='pointer-events-none absolute -left-32 top-20 h-96 w-96 rounded-full bg-cyan-600/10 blur-3xl'
+            className='pointer-events-none absolute -left-32 top-20 h-96 w-96 rounded-full bg-brass/15 blur-3xl'
           />
-          <p className='relative text-[10px] font-semibold uppercase tracking-[0.3em] text-sky-200/70'>
+          <p className='relative text-[10px] font-semibold uppercase tracking-[0.3em] text-brass'>
             Rumbles in the New Academy
           </p>
           <div className='relative my-5 hidden flex-1 items-center justify-center sm:flex'>
@@ -151,7 +151,7 @@ export default async function PaymentResult({
             <p className='max-w-xs font-serif text-3xl leading-tight sm:text-4xl'>
               Every great story starts with a reader.
             </p>
-            <p className='mt-4 text-xs tracking-wide text-sky-100/60'>
+            <p className='mt-4 text-xs tracking-[0.2em] uppercase font-display text-white/55'>
               RITNA · Olufemi Akinwunmi
             </p>
           </div>
@@ -171,7 +171,7 @@ export default async function PaymentResult({
           </p>
           <h1
             id='payment-heading'
-            className='max-w-md text-3xl font-semibold leading-tight tracking-tight sm:text-4xl'
+            className='max-w-md font-serif text-4xl font-semibold leading-tight sm:text-5xl'
           >
             {content.title}
           </h1>
@@ -194,7 +194,7 @@ export default async function PaymentResult({
             </div>
           )}
           {reference.success && (
-            <div className='mt-7 rounded-xl border border-slate-200 bg-slate-50 px-5 py-4'>
+            <div className='mt-7 rounded-2xl border border-brass/30 bg-paper px-5 py-4'>
               <p className='mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500'>
                 {orderReference ? 'Order reference' : 'Payment reference'}
               </p>
@@ -211,23 +211,23 @@ export default async function PaymentResult({
             {status === 'pending' && reference.success ? (
               <a
                 href={`/preorder/payment?reference=${encodeURIComponent(reference.data)}`}
-                className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700 ${focus}`}
+                className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brass px-5 py-3 text-sm font-semibold text-ink shadow-lg shadow-brass/25 transition-colors hover:bg-[#e2b465] ${focus}`}
               >
                 <RefreshCw aria-hidden='true' size={16} /> Check payment again
               </a>
             ) : (
               <Link
                 href={status === 'confirmed' ? '/' : '/preorder'}
-                className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800 ${focus}`}
+                className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1a2438] ${focus}`}
               >
-                {status === 'confirmed' ? 'Back to home' : 'Back to preorder'}{' '}
+                {status === 'confirmed' ? 'Back to home' : 'Back to order'}{' '}
                 <ArrowRight aria-hidden='true' size={16} />
               </Link>
             )}
             {supportHref && (
               <a
                 href={supportHref}
-                className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 px-5 py-3 text-sm font-medium text-slate-600 hover:bg-slate-50 ${focus}`}
+                className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-ink/15 px-5 py-3 text-sm font-medium text-ink/70 hover:bg-paper ${focus}`}
               >
                 <Mail aria-hidden='true' size={16} /> Contact support
               </a>

@@ -311,3 +311,60 @@ export const adminSessions = pgTable('admin_sessions', {
   adminId: uuid('admin_id').notNull().references(() => adminUsers.id, { onDelete: 'cascade' }),
   expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
 });
+
+export const feedbackStatusEnum = pgEnum('feedback_status', [
+  'pending',
+  'approved',
+  'hidden',
+]);
+
+/**
+ * Reader reviews. Anyone can submit; nothing is public until an admin approves it.
+ * customerId is set when the email given matches a customer with a paid order
+ * (shown as "Verified buyer").
+ */
+export const feedback = pgTable(
+  'feedback',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    customerId: uuid('customer_id').references(() => customers.id, { onDelete: 'set null' }),
+    email: varchar('email', { length: 255 }),
+    rating: integer('rating').notNull(),
+    comment: text('comment').notNull(),
+    displayName: varchar('display_name', { length: 80 }).notNull(),
+    status: feedbackStatusEnum('status').default('pending').notNull(),
+    reviewedAt: timestamp('reviewed_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [
+    check('feedback_rating_range', sql`${table.rating} between 1 and 5`),
+    index('feedback_status_idx').on(table.status),
+    index('feedback_customer_id_idx').on(table.customerId),
+    index('feedback_email_created_at_idx').on(table.email, table.createdAt),
+  ],
+);
+
+/** Gallery photos. The files live in object storage under gallery/{id}/{full,thumb}.jpg. */
+export const galleryImages = pgTable(
+  'gallery_images',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    album: varchar('album', { length: 60 }).notNull(),
+    caption: varchar('caption', { length: 200 }),
+    width: integer('width').notNull(),
+    height: integer('height').notNull(),
+    sizeBytes: integer('size_bytes').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [index('gallery_images_album_idx').on(table.album), index('gallery_images_created_at_idx').on(table.createdAt)],
+);

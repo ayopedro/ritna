@@ -1,50 +1,95 @@
-"use client";
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowDown, ArrowRight } from 'lucide-react';
+import type { LandingData } from '@/app/lib/landing';
+import { formatPrice } from '@/app/lib/utils';
 
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { CountdownBadge } from "./countdown-badge";
-import { Button } from "./button";
-
-export function Hero() {
-  const router = useRouter();
-
+export function Hero({ copiesSold, editions, fromPrice }: Pick<LandingData, 'copiesSold' | 'editions' | 'fromPrice'>) {
+  const editionNames = [...new Set(editions.map((edition) => edition.type))];
   return (
-    <section className="w-full max-w-350 mx-auto px-6 py-12 md:py-20 grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-16 items-center">
-      <div className="flex flex-col items-start lg:pr-12">
-        <CountdownBadge />
+    <section className='relative isolate overflow-hidden bg-ink pt-28 pb-20 text-white sm:pt-32 lg:pb-28'>
+      {/* Warm light, echoing the book photography */}
+      <div aria-hidden className='absolute -top-40 right-[-10%] -z-10 h-[38rem] w-[38rem] rounded-full bg-brass/25 blur-[140px]' />
+      <div aria-hidden className='absolute bottom-[-20%] left-[-10%] -z-10 h-[30rem] w-[30rem] rounded-full bg-[#1d3b6b]/50 blur-[120px]' />
 
-        <h1 className="text-5xl md:text-6xl lg:text-[4.5rem] font-serif text-gray-900 leading-[1.1] mb-6 tracking-tight">
-          Rumbles in the <br />
-          <span className="text-[#20667e]">New Academy</span>
-        </h1>
+      <div className='mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.05fr_0.95fr]'>
+        <div>
+          <p className='inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium tracking-wide text-white/80 backdrop-blur'>
+            <span className='relative flex h-2 w-2'>
+              <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60' />
+              <span className='relative inline-flex h-2 w-2 rounded-full bg-emerald-400' />
+            </span>
+            Out now
+            {copiesSold && (
+              <>
+                <span aria-hidden className='text-white/30'>·</span>
+                <span className='font-semibold text-brass'>{copiesSold.toLocaleString()}+ copies sold</span>
+              </>
+            )}
+          </p>
 
-        <p className="text-[#1c2c36] text-lg max-w-md leading-relaxed font-medium">
-          History. Humour. Discipline. Camaraderie. Indelible Memories.
-        </p>
-        <p className="text-[#1c2c36] text-lg max-w-md mb-10 leading-relaxed font-medium">
-          Join the waitlist to be the first to read it.
-        </p>
+          <h1 className='mt-7 font-display leading-[0.95] tracking-tight'>
+            <span className='block text-2xl font-medium tracking-[0.22em] text-white/70 sm:text-3xl'>Rumbles in the</span>
+            <span className='mt-2 block bg-linear-to-b from-[#f6dfae] via-brass to-brass-deep bg-clip-text text-5xl font-semibold text-transparent sm:text-7xl lg:text-[5.5rem]'>
+              New Academy
+            </span>
+          </h1>
 
-        <div className="flex flex-col sm:flex-row gap-3 w-full mb-8">
-          <Button
-            type="button"
-            text="Preorder Now"
-            className="bg-[#157a97] hover:bg-[#12647c] text-white"
-            onClick={() => router.push("/preorder")}
-          />
+          <p className='mt-7 max-w-xl font-serif text-2xl leading-snug text-white/90 sm:text-[1.7rem]'>
+            An insider&apos;s account of the making of an officer at the Nigerian Defence Academy.
+          </p>
+          <p className='mt-4 text-sm font-medium tracking-[0.2em] text-white/50 uppercase'>
+            History · Humour · Discipline · Camaraderie · Indelible memories
+          </p>
+
+          <div className='mt-10 flex flex-col gap-3 sm:flex-row sm:items-center'>
+            <Link
+              href='/preorder'
+              className='group inline-flex items-center justify-center gap-2 rounded-full bg-brass px-7 py-4 text-base font-semibold text-ink shadow-xl shadow-brass/25 transition-all hover:-translate-y-0.5 hover:bg-[#e2b465]'
+            >
+              Grab your copy
+              <ArrowRight aria-hidden className='h-4 w-4 transition-transform group-hover:translate-x-0.5' />
+            </Link>
+            <Link
+              href='#story'
+              className='inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-4 text-sm font-medium text-white/85 transition-colors hover:bg-white/10'
+            >
+              Read a glimpse
+              <ArrowDown aria-hidden className='h-4 w-4' />
+            </Link>
+          </div>
+
+          {(fromPrice !== null || editionNames.length > 0) && (
+            <p className='mt-6 text-sm text-white/55'>
+              {editionNames.length > 0 && <span className='capitalize'>{editionNames.join(' & ')}</span>}
+              {editionNames.length > 0 && fromPrice !== null && ' · '}
+              {fromPrice !== null && (
+                <>
+                  from <span className='font-semibold text-white/85'>{formatPrice(fromPrice)}</span>
+                </>
+              )}
+            </p>
+          )}
         </div>
-      </div>
 
-      <div className="relative flex justify-center lg:justify-end mt-8 lg:mt-0">
-        <Image
-          src="/assets/book-blue.png"
-          alt="Rumbles in the New Academy Book"
-          width={1000}
-          height={1000}
-          sizes="(max-width: 1024px) 100vw, 50vw"
-          className="w-full max-w-225 h-auto object-contain drop-shadow-[0_25px_25px_rgba(0,0,0,0.15)]"
-          priority
-        />
+        <div className='relative mx-auto w-full max-w-md lg:max-w-none'>
+          <div aria-hidden className='absolute inset-6 -z-10 rotate-6 rounded-[2rem] border border-brass/30' />
+          <div className='relative overflow-hidden rounded-[2rem] shadow-2xl shadow-black/60 ring-1 ring-white/10'>
+            <Image
+              src='/assets/ritna4.jpg'
+              alt='The hardcover and softcover editions of Rumbles in the New Academy'
+              width={1200}
+              height={1500}
+              sizes='(max-width: 1024px) 90vw, 45vw'
+              className='aspect-[4/5] h-auto w-full object-cover'
+              priority
+            />
+            <div aria-hidden className='absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-black/50 to-transparent' />
+            <p className='absolute bottom-5 left-5 font-display text-xs font-semibold tracking-[0.25em] text-white/85'>
+              Olufemi Akinwunmi
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

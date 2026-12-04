@@ -71,6 +71,27 @@
       "when": 1791382907204,
       "tag": "20261007142147_sour_alex_power",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796388464801,
+      "tag": "20261204124744_buyer_feedback",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796391685141,
+      "tag": "20261204134125_gallery",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796394387547,
+      "tag": "20261204142627_open_reviews",
+      "breakpoints": true
     }
   ]
 }

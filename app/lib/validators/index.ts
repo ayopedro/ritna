@@ -147,6 +147,7 @@ export const adminRecordsQuerySchema = z
     /**
      * Waitlist: matched = already a customer, unmatched = not yet.
      * Customers: matched = joined from the waitlist, unmatched = came direct.
+     * Orders: matched = to deliver (paid, pending), unmatched = delivered.
      */
     segment: z.enum(['all', 'matched', 'unmatched']).default('all'),
   })
@@ -154,9 +155,7 @@ export const adminRecordsQuerySchema = z
     (query) => (ADMIN_SORT_COLUMNS[query.kind] as readonly string[]).includes(query.sort),
     { message: 'Invalid sort column.' },
   )
-  .refine((query) => query.kind !== 'orders' || query.segment === 'all', {
-    message: 'Orders have no segments.',
-  });
+
 
 export const adminOverviewQuerySchema = z.object({
   days: z.coerce
