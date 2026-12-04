@@ -4,19 +4,7 @@ import type {
   PreorderRecord,
 } from '@/app/lib/types';
 import { RESEND_EMAIL_URL } from '@/app/lib/constants';
-
-const escapeHtml = (value: string) =>
-  value.replace(
-    /[&<>'"]/g,
-    (character) =>
-      ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        "'": '&#39;',
-        '"': '&quot;',
-      })[character]!,
-  );
+import { EMAIL_COLORS as c, FONT_STACK, MONO_STACK, escapeHtml, renderEmail } from './layout';
 
 export function buildConfirmationEmail(
   order: PreorderRecord,
@@ -34,11 +22,48 @@ export function buildConfirmationEmail(
   const itemRows = items
     .map(
       (item) => `<tr>
-        <td style="padding:10px 0;border-bottom:1px solid #e5e7eb;color:#111827">${escapeHtml(item.title)} × ${item.quantity}</td>
-        <td style="padding:10px 0;border-bottom:1px solid #e5e7eb;text-align:right;color:#111827">${escapeHtml(money(item.unitPrice * item.quantity))}</td>
+        <td style="padding:14px 0;border-bottom:1px solid ${c.hairline};font-family:${FONT_STACK};font-size:15px;line-height:22px;color:${c.ink}">
+          <span style="font-weight:600">${escapeHtml(item.title)} × ${item.quantity}</span><br>
+          <span style="font-size:13px;color:${c.muted}">${escapeHtml(money(item.unitPrice))} each</span>
+        </td>
+        <td align="right" valign="top" style="padding:14px 0;border-bottom:1px solid ${c.hairline};font-family:${FONT_STACK};font-size:15px;line-height:22px;font-weight:600;color:${c.ink};white-space:nowrap">${escapeHtml(money(item.unitPrice * item.quantity))}</td>
       </tr>`,
     )
     .join('');
+  const body = `
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 18px">
+      <tr><td bgcolor="${c.successTint}" style="background:${c.successTint};border-radius:999px;padding:6px 12px;font-family:${FONT_STACK};font-size:13px;font-weight:700;color:${c.success}">&#10003;&nbsp; Payment received</td></tr>
+    </table>
+    <h1 style="margin:0 0 12px;font-family:${FONT_STACK};font-size:28px;line-height:34px;font-weight:700;letter-spacing:-0.02em;color:${c.ink}">Preorder confirmed</h1>
+    <p style="margin:0 0 8px;font-size:16px;line-height:26px;color:${c.body}">Hello ${escapeHtml(order.shippingFullName)},</p>
+    <p style="margin:0 0 28px;font-size:16px;line-height:26px;color:${c.body}">Your payment is confirmed. Thank you for preordering RITNA.</p>
+
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="${c.panel}" style="background:${c.panel};border:1px solid ${c.hairline};border-radius:14px;margin:0 0 28px">
+      <tr>
+        <td style="padding:16px 20px;font-family:${FONT_STACK}">
+          <p style="margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:${c.muted}">Order reference</p>
+          <p style="margin:0;font-family:${MONO_STACK};font-size:16px;font-weight:700;letter-spacing:0.04em;word-break:break-all;color:${c.ink}">${escapeHtml(order.reference)}</p>
+        </td>
+      </tr>
+    </table>
+
+    <p style="margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:${c.muted}">Order summary</p>
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse">
+      ${itemRows}
+      <tr>
+        <td style="padding:18px 0 0;font-family:${FONT_STACK};font-size:15px;font-weight:600;color:${c.body}">Amount paid</td>
+        <td align="right" style="padding:18px 0 0;font-family:${FONT_STACK};font-size:24px;line-height:30px;font-weight:700;letter-spacing:-0.01em;color:${c.ink};white-space:nowrap">${escapeHtml(money(order.totalAmount))}</td>
+      </tr>
+    </table>
+
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:32px 0 0;border-top:1px solid ${c.hairline}">
+      <tr>
+        <td style="padding:24px 0 0;font-family:${FONT_STACK}">
+          <p style="margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:${c.muted}">Delivery address</p>
+          <p style="margin:0;font-size:15px;line-height:24px;color:${c.body}">${address.map(escapeHtml).join('<br>')}</p>
+        </td>
+      </tr>
+    </table>`;
   return {
     from,
     to: [order.shippingEmail],
@@ -67,27 +92,12 @@ export function buildConfirmationEmail(
     ]
       .filter((line) => line !== null && line !== undefined)
       .join('\n'),
-    html: `<!doctype html>
-<html>
-  <body style="margin:0;background:#f8fafc;font-family:Arial,sans-serif;color:#111827">
-    <div style="max-width:600px;margin:0 auto;padding:32px 16px">
-      <div style="background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:32px">
-        <p style="margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:0.14em;color:#2563eb">RITNA</p>
-        <h1 style="margin:0 0 20px;font-size:24px;line-height:1.3">Preorder confirmed</h1>
-        <p style="margin:0 0 12px;line-height:1.6">Hello ${escapeHtml(order.shippingFullName)},</p>
-        <p style="margin:0 0 24px;line-height:1.6;color:#4b5563">Your payment is confirmed. Thank you for preordering RITNA.</p>
-        <table role="presentation" style="width:100%;border-collapse:collapse;font-size:14px">${itemRows}</table>
-        <p style="margin:20px 0 4px;font-size:14px;color:#4b5563">Amount paid</p>
-        <p style="margin:0 0 24px;font-size:20px;font-weight:700">${escapeHtml(money(order.totalAmount))}</p>
-        <p style="margin:0 0 6px;font-size:14px;font-weight:700">Delivery address</p>
-        <p style="margin:0 0 24px;line-height:1.6;color:#4b5563">${address.map(escapeHtml).join('<br>')}</p>
-        <p style="margin:0 0 6px;font-size:12px;color:#6b7280">Order reference</p>
-        <p style="margin:0;font-family:monospace;font-size:12px;word-break:break-all;color:#374151">${escapeHtml(order.reference)}</p>
-      </div>
-      <p style="margin:16px 0 0;text-align:center;font-size:12px;color:#6b7280">Need help? Reply to this email or contact <a href="mailto:${escapeHtml(support)}" style="color:#2563eb">${escapeHtml(support)}</a>.</p>
-    </div>
-  </body>
-</html>`,
+    html: renderEmail({
+      title: 'Preorder confirmed',
+      preheader: `Payment received for ${order.reference}. Here is your order summary.`,
+      body,
+      footer: `<p style="margin:0">Need help with your order? Reply to this email or contact <a href="mailto:${escapeHtml(support)}" style="color:${c.brand};text-decoration:none;font-weight:600">${escapeHtml(support)}</a>.</p>`,
+    }),
   };
 }
 
