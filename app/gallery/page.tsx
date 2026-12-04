@@ -8,8 +8,10 @@ import { listGallery } from '@/app/lib/gallery/service';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
-  title: 'Gallery — Rumbles in the New Academy',
-  description: 'Photos from the launch, the Academy and readers of Rumbles in the New Academy.',
+  title: 'Gallery',
+  description: 'Photos from the launch, the Academy and readers of Rumbles in the New Academy by Olufemi Akinwunmi.',
+  alternates: { canonical: '/gallery' },
+  openGraph: { url: '/gallery', title: 'Gallery — Rumbles in the New Academy' },
 };
 
 export default async function GalleryPage() {

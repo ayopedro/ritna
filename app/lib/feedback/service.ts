@@ -190,3 +190,16 @@ export async function listApprovedFeedback(limit = 6) {
     return [];
   }
 }
+
+/** Average rating and count of approved feedback, for search-result star ratings. */
+export async function approvedRatingSummary() {
+  try {
+    const [row] = await db
+      .select({ count: sql<number>`count(*)::int`, average: sql<number | null>`round(avg(${feedback.rating})::numeric, 1)::float` })
+      .from(feedback)
+      .where(eq(feedback.status, 'approved'));
+    return row && row.count > 0 && row.average !== null ? { count: row.count, average: row.average } : null;
+  } catch {
+    return null;
+  }
+}
