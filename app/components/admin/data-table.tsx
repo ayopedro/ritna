@@ -2,7 +2,7 @@
 
 import { useAdminRecords } from '@/app/services/queries/admin';
 import { useEffect, useRef, useState } from 'react';
-import { CheckSquare, ChevronLeft, ChevronRight, Inbox, ListChecks, Search, ShoppingBag } from 'lucide-react';
+import { CheckSquare, ChevronLeft, ChevronRight, Inbox, ListChecks, Search, ShoppingBag, UserRound } from 'lucide-react';
 import {
   flexRender,
   getCoreRowModel,
@@ -12,6 +12,7 @@ import type { PaginationState, SortingState } from '@tanstack/react-table';
 import type {
   AdminBulkSelection,
   AdminDataTableProps,
+  AdminSegment,
   AdminTableRecord,
   SelectionCheckboxProps,
 } from '@/app/lib/types';
@@ -42,12 +43,15 @@ export function AdminDataTable<T extends AdminTableRecord>({
   title,
   kind,
   columns,
+  description,
+  segments,
 }: AdminDataTableProps<T>) {
   const [search, setSearch] = useState('');
+  const [segment, setSegment] = useState<AdminSegment>('all');
   const [sorting, setSorting] = useState<SortingState>([]);
   const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 10 });
   const [selection, setSelection] = useState<AdminBulkSelection>({ mode: 'explicit', records: {} });
-  const query = useAdminRecords<T>({ kind, search, page: pagination.pageIndex, pageSize: pagination.pageSize as 10 | 25 | 50, sort: sorting[0]?.id ?? 'createdAt', direction: sorting[0] ? (sorting[0].desc ? 'desc' : 'asc') : 'desc' });
+  const query = useAdminRecords<T>({ kind, search, segment, page: pagination.pageIndex, pageSize: pagination.pageSize as 10 | 25 | 50, sort: sorting[0]?.id ?? 'createdAt', direction: sorting[0] ? (sorting[0].desc ? 'desc' : 'asc') : 'desc' });
   const data = query.data?.rows ?? [];
   const matches = query.data?.totalCount ?? (selection.mode === 'all' ? selection.totalCount : 0);
   const busy = query.isFetching;
@@ -94,7 +98,7 @@ export function AdminDataTable<T extends AdminTableRecord>({
   const pageSize = table.getState().pagination.pageSize;
   const firstRow = matches ? pageIndex * pageSize + 1 : 0;
   const lastRow = Math.min(matches, (pageIndex + 1) * pageSize);
-  const Icon = kind === 'orders' ? ShoppingBag : ListChecks;
+  const Icon = kind === 'orders' ? ShoppingBag : kind === 'customers' ? UserRound : ListChecks;
   return (
     <section
       id={kind}
@@ -110,11 +114,31 @@ export function AdminDataTable<T extends AdminTableRecord>({
             <div>
               <h2 className='text-base font-semibold tracking-tight'>{title}</h2>
               <p className='mt-0.5 text-sm text-slate-500'>
-                {query.isLoading ? 'Loading…' : `${matches.toLocaleString()} ${search ? 'matching' : 'total'} ${matches === 1 ? 'record' : 'records'}`}
+                {description && <>{description} · </>}
+                {query.isLoading ? 'Loading…' : `${matches.toLocaleString()} ${search || segment !== 'all' ? 'matching' : 'total'} ${matches === 1 ? 'record' : 'records'}`}
               </p>
             </div>
           </div>
         </div>
+        {segments && (
+          <div role='group' aria-label={`Filter ${title.toLowerCase()}`} className='inline-flex max-w-full overflow-x-auto rounded-xl bg-slate-100 p-1 text-sm'>
+            {(Object.keys(segments) as AdminSegment[]).map((key) => (
+              <button
+                key={key}
+                type='button'
+                aria-pressed={segment === key}
+                onClick={() => {
+                  setSegment(key);
+                  clearSelection();
+                  table.setPageIndex(0);
+                }}
+                className={`shrink-0 rounded-lg px-3 py-1.5 font-medium transition-colors ${segment === key ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}
+              >
+                {segments[key]}
+              </button>
+            ))}
+          </div>
+        )}
         <div className='flex flex-col gap-2 sm:flex-row'>
           <div className='relative min-w-0 flex-1'>
             <Search aria-hidden className='pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400' />
@@ -323,8 +347,8 @@ export function AdminDataTable<T extends AdminTableRecord>({
           <span className='grid h-11 w-11 place-items-center rounded-full bg-slate-100 text-slate-400'>
             <Inbox aria-hidden className='h-5 w-5' />
           </span>
-          <p className='text-sm font-medium text-slate-700'>{search ? 'No matching records.' : 'No records yet.'}</p>
-          {search && <p className='text-xs text-slate-500'>Try a different name, email or status.</p>}
+          <p className='text-sm font-medium text-slate-700'>{search || segment !== 'all' ? 'No matching records.' : 'No records yet.'}</p>
+          {(search || segment !== 'all') && <p className='text-xs text-slate-500'>Try a different search or filter.</p>}
         </div>
       )}
       <div className='flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/50 px-4 py-3 text-sm text-slate-600 sm:px-6'>

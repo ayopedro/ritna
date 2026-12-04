@@ -67,3 +67,22 @@ test('admin orders can search and sort by readable order reference', () => {
   expect(compiled.sql).toContain('"orders"."reference" asc');
   expect(compiled.params).toContain('%RITNA-8F3A91C7D2B6%');
 });
+
+test('customers and waitlist expose their own sort columns and segments', () => {
+  for (const sort of ['orders', 'spent', 'lastOrderAt', 'source'])
+    expect(adminRecordsQuerySchema.safeParse({ kind: 'customers', sort }).success).toBe(true);
+  expect(adminRecordsQuerySchema.safeParse({ kind: 'waitlist', sort: 'customer' }).success).toBe(true);
+  expect(adminRecordsQuerySchema.safeParse({ kind: 'customers', sort: 'reference' }).success).toBe(false);
+  expect(adminRecordsQuerySchema.safeParse({ kind: 'waitlist', segment: 'unmatched' }).success).toBe(true);
+  expect(adminRecordsQuerySchema.safeParse({ kind: 'orders', segment: 'matched' }).success).toBe(false);
+  expect(adminRecordsQuerySchema.safeParse({ kind: 'waitlist', segment: 'everyone' }).success).toBe(false);
+});
+
+test('waitlist segments match customers by case-insensitive email', () => {
+  const compile = (segment: 'matched' | 'unmatched') => {
+    const parts = adminRecordQuery(adminRecordsQuerySchema.parse({ kind: 'waitlist', segment }));
+    return new PgDialect().sqlToQuery(sql`select 1 where ${parts.where}`).sql;
+  };
+  expect(compile('matched')).toContain('exists (select 1 from "customers" where "customers"."email" = lower(trim("waitlist"."email")))');
+  expect(compile('unmatched')).toMatch(/not exists \(select 1 from "customers"/);
+});

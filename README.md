@@ -39,12 +39,14 @@ for platform setup.
 
 ## Pending-payment expiry
 
-Create a separate Railway service from this repository and set its start command
-to `bun scripts/run-pending-payment-expiry.ts`. Configure its cron schedule as
-`0 0 * * *` (UTC), and set the same `ADMIN_APP_URL` and private `CRON_SECRET`
-variables used by the web service. The job verifies pending provider payments
-first, then marks unresolved payments older than `PENDING_PAYMENT_EXPIRY_HOURS`
-(24 by default) as failed and cancels their still-pending orders.
+The `payment-expiry-cron` Railway service (one per environment, following the same
+branch as the web service) runs `bun scripts/run-pending-payment-expiry.ts` hourly
+(`0 * * * *`, UTC) with restarts disabled. Its `ADMIN_APP_URL` and `CRON_SECRET`
+reference the web service's variables (`${{ritna.ADMIN_APP_URL}}` and
+`${{ritna.CRON_SECRET}}`), so rotate the secret on the web service only. The job
+verifies pending provider payments first, then marks unresolved payments older than
+`PENDING_PAYMENT_EXPIRY_HOURS` (24 by default) as failed and cancels their
+still-pending orders.
 
 ## Admin
 

@@ -25,7 +25,9 @@ async function handlePOST(request: Request) {
     );
   }
 
-  const { email, firstName, lastName, category, phone } = validatedFields!;
+  const { firstName, lastName, category, phone } = validatedFields!;
+  // Stored like checkout emails so waitlist entries match their customer records.
+  const email = validatedFields!.email.trim().toLowerCase();
 
   const [created] = await db
     .insert(waitlist)

@@ -92,9 +92,28 @@ export function PaymentBreakdown({ stats, loading }: { stats?: AdminStats; loadi
 
 export function AudienceBreakdown({ stats }: { stats?: AdminStats }) {
   const split = stats?.waitlistByCategory ?? {};
+  const total = stats?.waitlistCount ?? 0;
+  const converted = stats?.waitlistConverted;
+  const rate = total && converted !== undefined ? Math.round((converted / total) * 100) : 0;
   return (
     <Card aria-label='Waitlist audience' className='p-4 sm:p-6'>
-      <CardHeader icon={<Users aria-hidden className='h-4.5 w-4.5' />} title='Waitlist audience' description={`${(stats?.waitlistCount ?? 0).toLocaleString()} people waiting`} />
+      <CardHeader icon={<Users aria-hidden className='h-4.5 w-4.5' />} title='Waitlist audience' description={`${total.toLocaleString()} people waiting`} />
+      {converted !== undefined && (
+        <div className='mt-5 rounded-xl border border-slate-100 bg-slate-50/70 p-4'>
+          <div className='flex items-baseline justify-between gap-3'>
+            <p className='text-sm text-slate-600'>Became customers</p>
+            <p className='text-sm tabular-nums text-slate-500'>
+              <span className='text-lg font-semibold text-slate-900'>{converted.toLocaleString()}</span> of {total.toLocaleString()} · {rate}%
+            </p>
+          </div>
+          <div className='mt-2 h-1.5 overflow-hidden rounded-full bg-slate-200/70'>
+            <div className='h-full rounded-full bg-[#0aac23]' style={{ width: `${rate}%` }} />
+          </div>
+          <a href='#waitlist' className='mt-3 inline-block text-sm font-medium text-blue-600 hover:underline'>
+            {(total - converted).toLocaleString()} not yet {total - converted === 1 ? 'a customer' : 'customers'} →
+          </a>
+        </div>
+      )}
       <div className='mt-5'>
         <SegmentedBar
           label='Waitlist by category'
