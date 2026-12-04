@@ -10,6 +10,7 @@ import {
   waitlist,
 } from '@/app/lib/db/schema';
 import { adminOverviewQuerySchema } from '@/app/lib/validators';
+import { waitlistIsCustomer } from '@/app/lib/admin/query';
 import { NextResponse } from 'next/server';
 
 const TIME_ZONE = 'Africa/Lagos';
@@ -74,6 +75,8 @@ export const GET = withApi(
           [previousSignups],
           recentOrders,
           topBooks,
+          [waitlistConverted],
+          [customerCount],
         ] = await inOrder([
           tx
             .select({
@@ -150,6 +153,8 @@ export const GET = withApi(
             .groupBy(books.id, books.title, books.type)
             .orderBy(desc(paidCopies), books.title)
             .limit(5),
+          tx.select({ value: count() }).from(waitlist).where(waitlistIsCustomer),
+          tx.select({ value: count() }).from(customers),
         ]);
 
         const ordersByDay = new Map(orderTimeline.map((row) => [row.day, row]));
@@ -178,6 +183,8 @@ export const GET = withApi(
           revenue: totals.revenue,
           copiesSold: copiesSold?.value ?? 0,
           waitlistCount: waitlistCount.value,
+          waitlistConverted: waitlistConverted.value,
+          customerCount: customerCount.value,
           reviewCount: reviewCount.value,
           paymentBreakdown: Object.fromEntries(
             paymentRows.map((row) => [row.status, row.value]),

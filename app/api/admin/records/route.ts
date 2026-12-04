@@ -4,7 +4,13 @@ import { withApi } from '@/app/lib/api/handler';
 import { db } from '@/app/lib/db';
 import { customers, orders, waitlist } from '@/app/lib/db/schema';
 import { adminRecordsQuerySchema } from '@/app/lib/validators';
-import { adminRecordQuery } from '@/app/lib/admin/query';
+import {
+  adminRecordQuery,
+  customerFromWaitlist,
+  customerOrderStats,
+  customerWaitlistCategory,
+  waitlistIsCustomer,
+} from '@/app/lib/admin/query';
 
 export const GET = withApi(
   '/api/admin/records',
@@ -28,7 +34,9 @@ export const GET = withApi(
                 .from(orders)
                 .innerJoin(customers, eq(orders.customerId, customers.id))
                 .where(where)
-            : await tx.select({ value: count() }).from(waitlist).where(where);
+            : query.kind === 'waitlist'
+              ? await tx.select({ value: count() }).from(waitlist).where(where)
+              : await tx.select({ value: count() }).from(customers).where(where);
         const page = Math.min(
           query.page,
           Math.max(0, Math.ceil(total.value / query.pageSize) - 1),
@@ -54,21 +62,44 @@ export const GET = withApi(
                 .orderBy(...orderBy)
                 .limit(query.pageSize)
                 .offset(page * query.pageSize)
-            : await tx
-                .select({
-                  id: waitlist.id,
-                  firstName: waitlist.firstName,
-                  lastName: waitlist.lastName,
-                  email: waitlist.email,
-                  phone: waitlist.phone,
-                  category: waitlist.category,
-                  createdAt: waitlist.createdAt,
-                })
-                .from(waitlist)
-                .where(where)
-                .orderBy(...orderBy)
-                .limit(query.pageSize)
-                .offset(page * query.pageSize);
+            : query.kind === 'waitlist'
+              ? await tx
+                  .select({
+                    id: waitlist.id,
+                    firstName: waitlist.firstName,
+                    lastName: waitlist.lastName,
+                    email: waitlist.email,
+                    phone: waitlist.phone,
+                    category: waitlist.category,
+                    isCustomer: waitlistIsCustomer,
+                    createdAt: waitlist.createdAt,
+                  })
+                  .from(waitlist)
+                  .where(where)
+                  .orderBy(...orderBy)
+                  .limit(query.pageSize)
+                  .offset(page * query.pageSize)
+              : await tx
+                  .select({
+                    id: customers.id,
+                    firstName: customers.firstName,
+                    lastName: customers.lastName,
+                    email: customers.email,
+                    phone: customers.phone,
+                    orderCount: sql<number>`coalesce(${customerOrderStats.orderCount}, 0)`.mapWith(Number),
+                    paidOrders: sql<number>`coalesce(${customerOrderStats.paidOrders}, 0)`.mapWith(Number),
+                    totalSpent: sql<number>`coalesce(${customerOrderStats.totalSpent}, 0)`.mapWith(Number),
+                    lastOrderAt: customerOrderStats.lastOrderAt,
+                    fromWaitlist: customerFromWaitlist,
+                    waitlistCategory: customerWaitlistCategory,
+                    createdAt: customers.createdAt,
+                  })
+                  .from(customers)
+                  .leftJoin(customerOrderStats, eq(customerOrderStats.customerId, customers.id))
+                  .where(where)
+                  .orderBy(...orderBy)
+                  .limit(query.pageSize)
+                  .offset(page * query.pageSize);
         return {
           rows,
           totalCount: total.value,
