@@ -111,7 +111,7 @@ export function ShippingModal({
               className={`w-full px-3.5 py-3 sm:px-4 sm:py-3.5 border rounded-xl text-base sm:text-sm text-slate-900 placeholder:text-gray-400 focus:outline-none transition-colors bg-white ${
                 errors.fullName
                   ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
-                  : 'border-gray-200 focus:border-slate-800 focus:ring-1 focus:ring-slate-800'
+                  : 'border-gray-200 focus:border-brass-deep focus:ring-2 focus:ring-brass/30'
               }`}
             />
             {errors.fullName && (
@@ -143,7 +143,7 @@ export function ShippingModal({
               className={`w-full px-3.5 py-3 sm:px-4 sm:py-3.5 border rounded-xl text-base sm:text-sm text-slate-900 placeholder:text-gray-400 focus:outline-none transition-colors bg-white ${
                 errors.email
                   ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
-                  : 'border-gray-200 focus:border-slate-800 focus:ring-1 focus:ring-slate-800'
+                  : 'border-gray-200 focus:border-brass-deep focus:ring-2 focus:ring-brass/30'
               }`}
             />
             {errors.email && (
@@ -189,7 +189,7 @@ export function ShippingModal({
                   className={`w-full px-3.5 py-3 sm:px-4 sm:py-3.5 border rounded-xl bg-white transition-colors flex items-center ${
                     errors.phone
                       ? 'border-red-400 focus-within:border-red-500 focus-within:ring-1 focus-within:ring-red-500'
-                      : 'border-gray-200 focus-within:border-slate-800 focus-within:ring-1 focus-within:ring-slate-800'
+                      : 'border-gray-200 focus-within:border-brass-deep focus-within:ring-2 focus-within:ring-brass/30'
                   }`}
                   numberInputProps={{
                     className:
@@ -227,7 +227,7 @@ export function ShippingModal({
               className={`w-full px-3.5 py-3 sm:px-4 sm:py-3.5 border rounded-xl text-base sm:text-sm text-slate-900 placeholder:text-gray-400 focus:outline-none transition-colors bg-white ${
                 errors.address
                   ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
-                  : 'border-gray-200 focus:border-slate-800 focus:ring-1 focus:ring-slate-800'
+                  : 'border-gray-200 focus:border-brass-deep focus:ring-2 focus:ring-brass/30'
               }`}
             />
             {errors.address && (
@@ -256,7 +256,7 @@ export function ShippingModal({
                 className={`w-full px-3.5 py-3 sm:px-4 sm:py-3.5 border rounded-xl text-base sm:text-sm text-slate-900 placeholder:text-gray-400 focus:outline-none transition-colors bg-white ${
                   errors.city
                     ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
-                    : 'border-gray-200 focus:border-slate-800 focus:ring-1 focus:ring-slate-800'
+                    : 'border-gray-200 focus:border-brass-deep focus:ring-2 focus:ring-brass/30'
                 }`}
               />
               {errors.city && (
@@ -282,7 +282,7 @@ export function ShippingModal({
                 className={`w-full px-3.5 py-3 sm:px-4 sm:py-3.5 border rounded-xl text-base sm:text-sm text-slate-900 focus:outline-none transition-colors bg-white cursor-pointer ${
                   errors.state
                     ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
-                    : 'border-gray-200 focus:border-slate-800 focus:ring-1 focus:ring-slate-800'
+                    : 'border-gray-200 focus:border-brass-deep focus:ring-2 focus:ring-brass/30'
                 }`}
               >
                 {NIGERIAN_STATES.map((stateName) => (
@@ -310,14 +310,14 @@ export function ShippingModal({
               id='note'
               rows={2}
               {...register('note')}
-              className='w-full px-3.5 py-2.5 sm:px-4 sm:py-3 border border-gray-200 rounded-xl text-base sm:text-sm text-slate-900 focus:outline-none focus:border-slate-800 focus:ring-1 focus:ring-slate-800 transition-colors bg-white resize-y min-h-16 sm:min-h-20'
+              className='w-full px-3.5 py-2.5 sm:px-4 sm:py-3 border border-gray-200 rounded-xl text-base sm:text-sm text-slate-900 focus:outline-none focus:border-brass-deep focus:ring-2 focus:ring-brass/30 transition-colors bg-white resize-y min-h-16 sm:min-h-20'
             />
           </div>
 
           <button
             type='submit'
             disabled={busy || items.length === 0}
-            className='w-full bg-black hover:bg-neutral-900 active:scale-[0.98] text-white font-medium py-3.5 sm:py-4 px-6 rounded-full mt-1 sm:mt-2 transition-all duration-150 shadow-sm cursor-pointer flex items-center justify-center gap-2 text-sm sm:text-base disabled:opacity-70 disabled:cursor-not-allowed'
+            className='w-full bg-brass hover:bg-[#e2b465] active:scale-[0.98] text-ink font-semibold shadow-lg shadow-brass/25 py-3.5 sm:py-4 px-6 rounded-full mt-1 sm:mt-2 transition-all duration-150 shadow-sm cursor-pointer flex items-center justify-center gap-2 text-sm sm:text-base disabled:opacity-70 disabled:cursor-not-allowed'
           >
             {busy ? (
               <>

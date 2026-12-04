@@ -30,14 +30,14 @@ export const BookCarousel = memo(function BookCarousel() {
   return (
     <div
       ref={containerRef}
-      className="w-full max-w-xl mx-auto lg:mx-0"
+      className="w-full"
       onMouseEnter={() => { isHovered.current = true; }}
       onMouseLeave={() => { isHovered.current = false; }}
       role="region"
       aria-roledescription="carousel"
       aria-label="Book preview gallery"
     >
-      <div className="relative aspect-square w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-xs border border-slate-100 bg-slate-900">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.75rem] bg-ink shadow-2xl shadow-ink/30 ring-1 ring-black/5">
         <div
           className="flex h-full w-full transition-transform duration-700 ease-out"
           style={{ transform: `translateX(-${activeSlide * 100}%)` }}
@@ -58,7 +58,7 @@ export const BookCarousel = memo(function BookCarousel() {
       </div>
 
       <div
-        className="flex items-center justify-center gap-2 mt-4 mb-10"
+        className="mt-4 flex items-center justify-center gap-2"
         role="tablist"
         aria-label="Slides"
       >
@@ -72,8 +72,8 @@ export const BookCarousel = memo(function BookCarousel() {
             onClick={() => setActiveSlide(idx)}
             className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
               activeSlide === idx
-                ? "bg-slate-600 w-4"
-                : "bg-slate-200 hover:bg-slate-300 w-2.5"
+                ? "w-6 bg-brass-deep"
+                : "w-2.5 bg-ink/15 hover:bg-ink/30"
             }`}
           />
         ))}
