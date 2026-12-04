@@ -108,7 +108,7 @@ const PAYMENT_STYLES = {
 } as const;
 
 const ORDER_STYLES = {
-  completed: { label: 'Completed', className: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20', Icon: CheckCircle2 },
+  completed: { label: 'Delivered', className: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20', Icon: CheckCircle2 },
   pending: { label: 'Pending', className: 'bg-sky-50 text-sky-700 ring-sky-600/20', Icon: CircleDashed },
   canceled: { label: 'Canceled', className: 'bg-slate-100 text-slate-600 ring-slate-500/20', Icon: Minus },
 } as const;

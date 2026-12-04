@@ -74,7 +74,7 @@ test('customers and waitlist expose their own sort columns and segments', () => 
   expect(adminRecordsQuerySchema.safeParse({ kind: 'waitlist', sort: 'customer' }).success).toBe(true);
   expect(adminRecordsQuerySchema.safeParse({ kind: 'customers', sort: 'reference' }).success).toBe(false);
   expect(adminRecordsQuerySchema.safeParse({ kind: 'waitlist', segment: 'unmatched' }).success).toBe(true);
-  expect(adminRecordsQuerySchema.safeParse({ kind: 'orders', segment: 'matched' }).success).toBe(false);
+  expect(adminRecordsQuerySchema.safeParse({ kind: 'orders', segment: 'matched' }).success).toBe(true);
   expect(adminRecordsQuerySchema.safeParse({ kind: 'waitlist', segment: 'everyone' }).success).toBe(false);
 });
 
@@ -85,4 +85,21 @@ test('waitlist segments match customers by case-insensitive email', () => {
   };
   expect(compile('matched')).toContain('exists (select 1 from "customers" where "customers"."email" = lower(trim("waitlist"."email")))');
   expect(compile('unmatched')).toMatch(/not exists \(select 1 from "customers"/);
+});
+
+test('order segments split paid orders still to deliver from delivered ones', () => {
+  const compile = (segment: 'matched' | 'unmatched') => {
+    const parts = adminRecordQuery(adminRecordsQuerySchema.parse({ kind: 'orders', segment }));
+    return new PgDialect().sqlToQuery(sql`select 1 where ${parts.where}`);
+  };
+  const toDeliver = compile('matched');
+  expect(toDeliver.sql).toContain('"payment_status" = $');
+  expect(toDeliver.sql).toContain('"orderStatus" = $');
+  expect(toDeliver.params).toEqual(['succeeded', 'pending']);
+  expect(compile('unmatched').params).toEqual(['completed']);
+});
+
+test('order search matches the Delivered label', () => {
+  const parts = adminRecordQuery(adminRecordsQuerySchema.parse({ kind: 'orders', search: 'delivered' }));
+  expect(new PgDialect().sqlToQuery(sql`select 1 where ${parts.where}`).sql).toContain("then 'Delivered'");
 });

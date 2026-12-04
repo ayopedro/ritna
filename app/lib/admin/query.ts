@@ -1,4 +1,4 @@
-import { and, asc, desc, ilike, or, sql, type SQL } from 'drizzle-orm';
+import { and, asc, desc, eq, ilike, or, sql, type SQL } from 'drizzle-orm';
 import { QueryBuilder } from 'drizzle-orm/pg-core';
 import { customers, orders, waitlist } from '@/app/lib/db/schema';
 import type { AdminRecordsQuery } from '@/app/lib/types';
@@ -37,6 +37,8 @@ export function adminRecordQuery(query: AdminRecordsQuery) {
     const name = sql<string>`concat_ws(' ', ${customers.firstName}, ${customers.lastName})`;
     const payment = sql<string>`case when ${orders.paymentStatus} = 'succeeded' then 'Paid' else ${orders.paymentStatus}::text end`;
     const address = sql<string>`concat_ws(', ', ${orders.shippingAddressLine1}, ${orders.shippingAddressLine2}, ${orders.shippingCity}, ${orders.shippingState})`;
+    // Admins see "completed" orders as "Delivered", so search by that word too.
+    const status = sql<string>`case when ${orders.status} = 'completed' then 'Delivered' else ${orders.status}::text end`;
     columns = {
       id: orders.id,
       reference: orders.reference,
@@ -58,10 +60,13 @@ export function adminRecordQuery(query: AdminRecordsQuery) {
           ilike(customers.email, pattern),
           ilike(orders.shippingPhone, pattern),
           ilike(address, pattern),
-          ilike(sql`${orders.status}::text`, pattern),
+          ilike(status, pattern),
           ilike(payment, pattern),
         ),
       );
+    if (query.segment === 'matched')
+      conditions.push(and(eq(orders.paymentStatus, 'succeeded'), eq(orders.status, 'pending')));
+    if (query.segment === 'unmatched') conditions.push(eq(orders.status, 'completed'));
   } else if (query.kind === 'waitlist') {
     const name = sql<string>`concat_ws(' ', ${waitlist.firstName}, ${waitlist.lastName})`;
     columns = {

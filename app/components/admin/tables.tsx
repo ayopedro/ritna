@@ -4,13 +4,14 @@ import { useMemo } from 'react';
 import type { ColumnDef } from '@tanstack/react-table';
 import type { AdminCustomerRow, AdminOrderRow, AdminWaitlistRow } from '@/app/lib/types';
 import { AdminDataTable } from './data-table';
+import { DeliveryAction } from './delivery-action';
 import { Avatar, CategoryBadge, CustomerStatusBadge, OrderStatusBadge, PaymentBadge, SourceBadge, formatDate, naira } from './ui';
 
 function Person({ name }: { name: string }) {
   return (
     <span className='flex items-center gap-2.5'>
-      <Avatar name={name} className='h-7 w-7 text-[11px]' />
-      <span className='font-medium text-slate-900'>{name}</span>
+      <Avatar name={name} className='h-7 w-7 shrink-0 text-[11px]' />
+      <span className='whitespace-nowrap font-medium text-slate-900'>{name}</span>
     </span>
   );
 }
@@ -31,19 +32,18 @@ export function AdminTables() {
         id: 'customer',
         accessorFn: (row) => `${row.firstName} ${row.lastName}`,
         header: 'Customer',
+        meta: { wide: true },
         cell: ({ getValue }) => <Person name={String(getValue())} />,
       },
-      { accessorKey: 'email', header: 'Email' },
-      {
-        accessorKey: 'phone',
-        header: 'Phone',
-        cell: ({ getValue }) => getValue() ?? '—',
-      },
-      { accessorKey: 'address', header: 'Delivery address' },
       {
         accessorKey: 'status',
         header: 'Order status',
-        cell: ({ row }) => <OrderStatusBadge status={row.original.status} />,
+        cell: ({ row }) => (
+          <span className='flex flex-col items-start gap-1.5'>
+            <OrderStatusBadge status={row.original.status} />
+            <DeliveryAction order={row.original} />
+          </span>
+        ),
       },
       {
         id: 'payment',
@@ -52,6 +52,13 @@ export function AdminTables() {
         header: 'Payment status',
         cell: ({ row }) => <PaymentBadge status={row.original.paymentStatus} />,
       },
+      { accessorKey: 'email', header: 'Email' },
+      {
+        accessorKey: 'phone',
+        header: 'Phone',
+        cell: ({ getValue }) => getValue() ?? '—',
+      },
+      { accessorKey: 'address', header: 'Delivery address' },
       {
         accessorKey: 'createdAt',
         header: 'Placed',
@@ -66,6 +73,7 @@ export function AdminTables() {
         id: 'name',
         accessorFn: (row) => `${row.firstName} ${row.lastName ?? ''}`.trim(),
         header: 'Name',
+        meta: { wide: true },
         cell: ({ getValue }) => <Person name={String(getValue())} />,
       },
       { accessorKey: 'email', header: 'Email' },
@@ -99,6 +107,7 @@ export function AdminTables() {
         id: 'name',
         accessorFn: (row) => `${row.firstName} ${row.lastName}`.trim(),
         header: 'Name',
+        meta: { wide: true },
         cell: ({ getValue }) => <Person name={String(getValue())} />,
       },
       { accessorKey: 'email', header: 'Email' },
@@ -145,7 +154,12 @@ export function AdminTables() {
   );
   return (
     <div className='min-w-0 space-y-6'>
-      <AdminDataTable title='Orders' kind='orders' columns={orders} />
+      <AdminDataTable
+        title='Orders'
+        kind='orders'
+        columns={orders}
+        segments={{ all: 'All', matched: 'To deliver', unmatched: 'Delivered' }}
+      />
       <AdminDataTable
         title='Customers'
         kind='customers'

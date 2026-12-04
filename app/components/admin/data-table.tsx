@@ -39,6 +39,9 @@ function SelectionCheckbox({
   );
 }
 
+/** `wide`: the cell keeps its content on one line instead of being capped and wrapped (names). */
+export type AdminColumnMeta = { wide?: boolean };
+
 export function AdminDataTable<T extends AdminTableRecord>({
   title,
   kind,
@@ -56,8 +59,8 @@ export function AdminDataTable<T extends AdminTableRecord>({
   const matches = query.data?.totalCount ?? (selection.mode === 'all' ? selection.totalCount : 0);
   const busy = query.isFetching;
   useEffect(() => {
-    if (query.data && query.data.page !== pagination.pageIndex) setPagination((current) => ({ ...current, pageIndex: query.data.page }));
-  }, [query.data, pagination.pageIndex]);
+    if (query.data && !query.isPlaceholderData && query.data.page !== pagination.pageIndex) setPagination((current) => ({ ...current, pageIndex: query.data.page }));
+  }, [query.data, query.isPlaceholderData, pagination.pageIndex]);
   const isSelected = (id: string) => selection.mode === 'all' ? !selection.excluded[id] : id in selection.records;
   const toggleRows = (records: T[], checked: boolean) => setSelection((current) => {
     if (current.mode === 'all') {
@@ -293,7 +296,10 @@ export function AdminDataTable<T extends AdminTableRecord>({
                   />
                 </td>
                 {row.getVisibleCells().map((cell) => (
-                  <td key={cell.id} className='max-w-64 wrap-break-word px-4 py-3 text-slate-700'>
+                  <td
+                    key={cell.id}
+                    className={`px-4 py-3 text-slate-700 ${(cell.column.columnDef.meta as AdminColumnMeta | undefined)?.wide ? 'whitespace-nowrap' : 'max-w-64 wrap-break-word'}`}
+                  >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </td>
                 ))}
