@@ -56,6 +56,9 @@ export interface AdminStats {
   orderCount: number;
   waitlistCount: number;
   reviewCount: number;
+  /** Waitlist entries whose email has placed an order (any status). */
+  waitlistConverted?: number;
+  customerCount?: number;
   totalOrders?: number;
   revenue?: number;
   copiesSold?: number;
@@ -251,8 +254,27 @@ export interface AdminWaitlistRow {
   email: string;
   phone: string | null;
   category: 'civilian' | 'military';
+  /** True once this email has placed an order, paid or not. */
+  isCustomer: boolean;
   createdAt: string | null;
 }
+
+export interface AdminCustomerRow {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string | null;
+  orderCount: number;
+  paidOrders: number;
+  totalSpent: number;
+  lastOrderAt: string | null;
+  fromWaitlist: boolean;
+  waitlistCategory: 'civilian' | 'military' | null;
+  createdAt: string | null;
+}
+
+export type AdminSegment = 'all' | 'matched' | 'unmatched';
 
 export interface AdminTableRecord {
   id: string;
@@ -261,8 +283,11 @@ export interface AdminTableRecord {
 
 export interface AdminDataTableProps<T extends AdminTableRecord> {
   title: string;
-  kind: 'orders' | 'waitlist';
+  kind: 'orders' | 'waitlist' | 'customers';
   columns: import('@tanstack/react-table').ColumnDef<T>[];
+  description?: string;
+  /** Segment filter labels; omit for tables without segments. */
+  segments?: Record<AdminSegment, string>;
 }
 
 export interface SelectionCheckboxProps {

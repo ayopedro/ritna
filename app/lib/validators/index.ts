@@ -127,9 +127,15 @@ export const preorderCheckoutResponseSchema = z.object({
   }),
 });
 
+const ADMIN_SORT_COLUMNS = {
+  orders: ['id', 'reference', 'customer', 'email', 'phone', 'address', 'status', 'payment', 'createdAt'],
+  waitlist: ['name', 'email', 'phone', 'category', 'customer', 'createdAt'],
+  customers: ['name', 'email', 'phone', 'orders', 'spent', 'lastOrderAt', 'source', 'createdAt'],
+} as const;
+
 export const adminRecordsQuerySchema = z
   .object({
-    kind: z.enum(['orders', 'waitlist']),
+    kind: z.enum(['orders', 'waitlist', 'customers']),
     page: z.coerce.number().int().min(0).max(1000000).default(0),
     pageSize: z.coerce
       .number()
@@ -138,25 +144,19 @@ export const adminRecordsQuerySchema = z
     search: z.string().trim().max(200).default(''),
     sort: z.string().default('createdAt'),
     direction: z.enum(['asc', 'desc']).default('desc'),
+    /**
+     * Waitlist: matched = already a customer, unmatched = not yet.
+     * Customers: matched = joined from the waitlist, unmatched = came direct.
+     */
+    segment: z.enum(['all', 'matched', 'unmatched']).default('all'),
   })
   .refine(
-    (query) =>
-      (query.kind === 'orders'
-        ? [
-            'id',
-            'reference',
-            'customer',
-            'email',
-            'phone',
-            'address',
-            'status',
-            'payment',
-            'createdAt',
-          ]
-        : ['name', 'email', 'phone', 'category', 'createdAt']
-      ).includes(query.sort),
+    (query) => (ADMIN_SORT_COLUMNS[query.kind] as readonly string[]).includes(query.sort),
     { message: 'Invalid sort column.' },
-  );
+  )
+  .refine((query) => query.kind !== 'orders' || query.segment === 'all', {
+    message: 'Orders have no segments.',
+  });
 
 export const adminOverviewQuerySchema = z.object({
   days: z.coerce

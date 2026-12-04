@@ -7,6 +7,8 @@ import {
   Clock3,
   Minus,
   Shield,
+  ShoppingBag,
+  Sparkles,
   User,
   XCircle,
 } from 'lucide-react';
@@ -148,6 +150,24 @@ export function CategoryBadge({ category }: { category: string }) {
     <Pill label='Military' className='bg-orange-50 text-orange-700 ring-orange-600/20' Icon={Shield} />
   ) : (
     <Pill label='Civilian' className='bg-blue-50 text-blue-700 ring-blue-600/20' Icon={User} />
+  );
+}
+
+/** Waitlist entry status: has this email placed an order (paid or not)? */
+export function CustomerStatusBadge({ isCustomer }: { isCustomer: boolean }) {
+  return isCustomer ? (
+    <Pill label='Customer' className='bg-emerald-50 text-emerald-700 ring-emerald-600/20' Icon={ShoppingBag} />
+  ) : (
+    <Pill label='Not yet' className='bg-slate-100 text-slate-600 ring-slate-500/20' Icon={Clock3} />
+  );
+}
+
+/** Where a customer came from. */
+export function SourceBadge({ fromWaitlist }: { fromWaitlist: boolean }) {
+  return fromWaitlist ? (
+    <Pill label='Waitlist' className='bg-indigo-50 text-indigo-700 ring-indigo-600/20' Icon={Sparkles} />
+  ) : (
+    <Pill label='Direct' className='bg-slate-100 text-slate-600 ring-slate-500/20' Icon={ShoppingBag} />
   );
 }
 

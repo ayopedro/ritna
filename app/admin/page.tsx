@@ -12,6 +12,7 @@ import {
   Package,
   RefreshCw,
   ShoppingBag,
+  UserRound,
   Users,
   Wallet,
 } from 'lucide-react';
@@ -29,6 +30,7 @@ const NAV = [
   { id: 'overview', label: 'Overview', Icon: LayoutDashboard },
   { id: 'books', label: 'Books', Icon: BookOpen },
   { id: 'orders', label: 'Orders', Icon: ShoppingBag },
+  { id: 'customers', label: 'Customers', Icon: UserRound },
   { id: 'waitlist', label: 'Waitlist', Icon: ListChecks },
 ] as const;
 
