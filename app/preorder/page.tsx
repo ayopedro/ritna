@@ -4,8 +4,10 @@ import { OrderPage } from '@/app/components/preorder/order-page';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
-  title: 'Grab your copy — Rumbles in the New Academy',
-  description: 'Choose your edition of Rumbles in the New Academy, tell us where to send it, and pay securely online.',
+  title: 'Grab your copy',
+  description: 'Order Rumbles in the New Academy by Olufemi Akinwunmi. Choose your edition, tell us where to send it, and pay securely online. Delivered across Nigeria.',
+  alternates: { canonical: '/preorder' },
+  openGraph: { url: '/preorder' },
 };
 
 export default async function Page() {
