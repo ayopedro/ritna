@@ -3,6 +3,7 @@ import { db } from '@/app/lib/db';
 import { books, reviews } from '@/app/lib/db/schema';
 import { getCopiesSoldMilestone } from '@/app/lib/feedback/copies-sold';
 import { listApprovedFeedback } from '@/app/lib/feedback/service';
+import { listGallery } from '@/app/lib/gallery/service';
 
 async function safely<T>(load: () => Promise<T>, fallback: T): Promise<T> {
   try {
@@ -14,7 +15,7 @@ async function safely<T>(load: () => Promise<T>, fallback: T): Promise<T> {
 
 /** Everything the landing page renders from the database, each part fail-safe. */
 export async function getLandingData() {
-  const [copiesSold, editions, buyerFeedback, earlyReviews] = await Promise.all([
+  const [copiesSold, editions, buyerFeedback, earlyReviews, galleryPreview] = await Promise.all([
     getCopiesSoldMilestone(),
     safely(
       () =>
@@ -27,6 +28,7 @@ export async function getLandingData() {
     ),
     listApprovedFeedback(6),
     safely(() => db.select().from(reviews).orderBy(asc(reviews.displayOrder)), []),
+    safely(() => listGallery(6), []),
   ]);
   return {
     copiesSold,
@@ -34,6 +36,7 @@ export async function getLandingData() {
     fromPrice: editions.length ? editions[0].price : null,
     buyerFeedback,
     earlyReviews,
+    galleryPreview,
   };
 }
 

@@ -8,6 +8,7 @@ const LINKS = [
   { href: '/#story', label: 'The story' },
   { href: '/#author', label: 'Author' },
   { href: '/#reviews', label: 'Reviews' },
+  { href: '/gallery', label: 'Gallery' },
   { href: '/feedback', label: 'Leave feedback' },
 ];
 

@@ -8,6 +8,7 @@ import {
   LayoutDashboard,
   ListChecks,
   LogOut,
+  Images,
   MessageSquareHeart,
   MessageSquareQuote,
   Package,
@@ -20,6 +21,7 @@ import {
 import { AdminBooks } from '@/app/components/admin/books';
 import { AdminTables } from '@/app/components/admin/tables';
 import { AdminFeedback } from '@/app/components/admin/feedback';
+import { AdminGallery } from '@/app/components/admin/gallery';
 import { StatCard } from '@/app/components/admin/stat-card';
 import { TrendChart } from '@/app/components/admin/trend-chart';
 import { AudienceBreakdown, PaymentBreakdown, RecentOrders, TopBooks } from '@/app/components/admin/insights';
@@ -32,6 +34,7 @@ const NAV = [
   { id: 'overview', label: 'Overview', Icon: LayoutDashboard },
   { id: 'books', label: 'Books', Icon: BookOpen },
   { id: 'feedback', label: 'Feedback', Icon: MessageSquareHeart },
+  { id: 'gallery', label: 'Gallery', Icon: Images },
   { id: 'orders', label: 'Orders', Icon: ShoppingBag },
   { id: 'customers', label: 'Customers', Icon: UserRound },
   { id: 'waitlist', label: 'Waitlist', Icon: ListChecks },
@@ -281,6 +284,8 @@ export default function AdminPage() {
           <AdminBooks />
 
           <AdminFeedback />
+
+          <AdminGallery />
 
           {data && <AdminTables />}
 

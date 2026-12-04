@@ -6,6 +6,7 @@ import { Footer } from '@/app/components/footer';
 import { SiteHeader } from '@/app/components/landing/site-header';
 import { ClosingCta } from '@/app/components/landing/closing-cta';
 import { getLandingData } from '@/app/lib/landing';
+import { GalleryStrip } from '@/app/components/landing/gallery-strip';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,6 +21,7 @@ export default async function Home() {
         <AboutAuthor copiesSold={data.copiesSold} />
         <ClosingCta editions={data.editions} copiesSold={data.copiesSold} />
         <Reviews buyerFeedback={data.buyerFeedback} earlyReviews={data.earlyReviews} />
+        <GalleryStrip images={data.galleryPreview} />
       </main>
       <Footer />
     </>
