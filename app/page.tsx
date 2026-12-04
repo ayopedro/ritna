@@ -1,23 +1,27 @@
-import { Hero } from "@/app/components/hero";
-import { AboutAuthor } from "@/components/about-author";
-import { AboutBook } from "@/components/about-book";
-import { Reviews } from "@/components/reviews";
-import { Footer } from "@/components/footer";
+import { Hero } from '@/app/components/hero';
+import { AboutAuthor } from '@/app/components/about-author';
+import { AboutBook } from '@/app/components/about-book';
+import { Reviews } from '@/app/components/reviews';
+import { Footer } from '@/app/components/footer';
+import { SiteHeader } from '@/app/components/landing/site-header';
+import { ClosingCta } from '@/app/components/landing/closing-cta';
+import { getLandingData } from '@/app/lib/landing';
 
-export const dynamic = "force-dynamic";
+export const dynamic = 'force-dynamic';
 
-export default function Home() {
+export default async function Home() {
+  const data = await getLandingData();
   return (
-    <main className="min-h-screen flex flex-col">
-      <div className="w-full bg-[#9fcbda] flex justify-center">
-        <Hero />
-      </div>
-      <div className="w-full bg-[#fdfdfc] flex justify-center">
-        <AboutAuthor />
-      </div>
-      <AboutBook />
-      <Reviews />
+    <>
+      <SiteHeader />
+      <main className='flex min-h-screen flex-col bg-ink'>
+        <Hero copiesSold={data.copiesSold} editions={data.editions} fromPrice={data.fromPrice} />
+        <AboutBook />
+        <AboutAuthor copiesSold={data.copiesSold} />
+        <ClosingCta editions={data.editions} copiesSold={data.copiesSold} />
+        <Reviews buyerFeedback={data.buyerFeedback} earlyReviews={data.earlyReviews} />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

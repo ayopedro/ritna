@@ -1,67 +1,67 @@
-import Image from "next/image";
-import { Award, PenTool, Globe } from "lucide-react";
+import Image from 'next/image';
+import { Anchor, BookMarked, GraduationCap, TrendingUp } from 'lucide-react';
 
-export function AboutAuthor() {
+/** Every fact here comes from the author's own bio; keep it that way. */
+export function AboutAuthor({ copiesSold }: { copiesSold: number | null }) {
+  const facts = [
+    { Icon: BookMarked, label: 'Debut work' },
+    { Icon: Anchor, label: 'Serving Nigerian Navy officer' },
+    { Icon: GraduationCap, label: 'Trained at the NDA' },
+    ...(copiesSold ? [{ Icon: TrendingUp, label: `${copiesSold.toLocaleString()}+ copies sold` }] : []),
+  ];
   return (
-    <section className="w-full max-w-300 mx-auto px-6 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start" id="about-author">
-     
-      <div className="w-full flex justify-center lg:justify-start relative">
-        <div className="bg-[#fcf7e8] rounded-3xl p-6 md:p-8 w-full max-w-125 relative h-150">
+    <section id='author' className='scroll-mt-16 overflow-hidden bg-paper py-20 sm:py-28'>
+      <div className='mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20'>
+        <div className='relative mx-auto w-full max-w-md'>
+          <div aria-hidden className='absolute -inset-3 -rotate-3 rounded-[2rem] bg-brass/20' />
           <Image
-            src="/assets/Lt-kupid-pic.png"
-            alt="Olufemi Akinwunmi"
-            width={500}
-            height={600}
-            className="w-[90%] h-137.5 rounded-2xl object-cover shadow-sm absolute -bottom-4 left-6"
+            src='/assets/Lt-kupid-pic.png'
+            alt='Olufemi Akinwunmi, author of Rumbles in the New Academy'
+            width={600}
+            height={720}
+            sizes='(max-width: 1024px) 90vw, 40vw'
+            className='relative aspect-[5/6] h-auto w-full rounded-[1.75rem] object-cover shadow-2xl shadow-ink/20'
           />
         </div>
-      </div>
 
-      <div className="flex flex-col pt-4">
-        <h3 className="text-xs md:text-sm font-bold text-[#e17d23] tracking-[0.2em] uppercase mb-4">
-          About the Author
-        </h3>
-        
-        <h2 className="text-4xl md:text-5xl font-serif text-[#1e2a3b] mb-6 tracking-tight">
-          OLUFEMI AKINWUNMI
-        </h2>
-
-        <div className="text-[#5e6a75] text-[15px] leading-[1.8] flex flex-col gap-5 mb-12 text-justify">
-          <p>
-            &quot;Olufemi Akinwunmi is a serving officer of the Nigerian Navy and a creative whose works sit at the intersection of shared experience and reflective storytelling.
-          </p>
-          <p>
-            A native of Oyo State, he was raised in Mushin, Lagos, he was very well formed at the Nigerian Navy Secondary School, Abeokuta and then proceeded to the prestigious Nigerian Defence Academy (NDA), following a brief academic stint at Obafemi Awolowo University.
-          </p>
-          <p>
-            His writing is informed by the accounts of notable alumni of the NDA and the experiences of cadets who have trained since it was moved to its permanent location in 2007, capturing the defining moments that shape the making of an officer of the Nigerian Armed Forces. He presents military training from a participant&apos;s perspective, with attention to accuracy, detail, and context. His debut work, Rumbles in the New Academy, was developed through extensive research and a collaborative effort with the Rumbles in the New Academy Team, including Ugochukwu Ernest Nwama, Ahmad Nazifi Muktar, and Ayomide Adedokun.
-          </p>
-          <p>
-            Blending fact with fiction, the book preserves the culture, evolution, and enduring spirit of the NDA, offering both military and civilian readers a rare and unfiltered insight into the premier military training institution in West Africa.&quot;
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-          <div className="bg-white border border-gray-100 shadow-[0_8px_30px_rgba(0,0,0,0.04)] rounded-2xl p-6 flex flex-col gap-4 transition-transform hover:-translate-y-1">
-            <Award className="w-6 h-6 text-[#e17d23]" strokeWidth={2.5} />
-            <span className="text-sm font-bold text-[#1e2a3b] leading-snug">
-              Booker Prize<br />Longlisted
-            </span>
+        <div>
+          <p className='text-xs font-semibold tracking-[0.3em] text-brass-deep uppercase'>About the author</p>
+          <h2 className='mt-4 font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl'>Olufemi Akinwunmi</h2>
+          <div className='mt-8 space-y-5 text-[15px] leading-[1.85] text-slate-700'>
+            <p>
+              Olufemi Akinwunmi is a serving officer of the Nigerian Navy and a creative whose works sit at the
+              intersection of shared experience and reflective storytelling.
+            </p>
+            <p>
+              A native of Oyo State raised in Mushin, Lagos, he was formed at the Nigerian Navy Secondary School,
+              Abeokuta, and then proceeded to the prestigious Nigerian Defence Academy (NDA), following a brief
+              academic stint at Obafemi Awolowo University.
+            </p>
+            <p>
+              His writing draws on the accounts of notable NDA alumni and of cadets who have trained since the
+              Academy moved to its permanent site in 2007, capturing the defining moments that shape an officer of the
+              Nigerian Armed Forces. <em>Rumbles in the New Academy</em>, his debut work, was developed through
+              extensive research and a collaborative effort with the RITNA team: Ugochukwu Ernest Nwama, Ahmad Nazifi
+              Muktar and Ayomide Adedokun.
+            </p>
+            <p>
+              Blending fact with fiction, the book preserves the culture, evolution and enduring spirit of the NDA,
+              offering military and civilian readers a rare, unfiltered look inside West Africa&apos;s premier military
+              training institution.
+            </p>
           </div>
 
-          <div className="bg-white border border-gray-100 shadow-[0_8px_30px_rgba(0,0,0,0.04)] rounded-2xl p-6 flex flex-col gap-4 transition-transform hover:-translate-y-1">
-            <PenTool className="w-6 h-6 text-[#e17d23]" strokeWidth={2.5} />
-            <span className="text-sm font-bold text-[#1e2a3b] leading-snug">
-              Debut Novel
-            </span>
-          </div>
-
-          <div className="bg-white border border-gray-100 shadow-[0_8px_30px_rgba(0,0,0,0.04)] rounded-2xl p-6 flex flex-col gap-4 transition-transform hover:-translate-y-1">
-            <Globe className="w-6 h-6 text-[#e17d23]" strokeWidth={2.5} />
-            <span className="text-sm font-bold text-[#1e2a3b] leading-snug">
-              Available on<br />Amazon & local<br />bookstores
-            </span>
-          </div>
+          <ul className='mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4'>
+            {facts.map(({ Icon, label }) => (
+              <li
+                key={label}
+                className='flex flex-col gap-3 rounded-2xl border border-ink/10 bg-white/70 p-4 text-sm font-semibold leading-snug text-ink shadow-sm'
+              >
+                <Icon aria-hidden className='h-5 w-5 text-brass-deep' />
+                {label}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
