@@ -1,4 +1,4 @@
-import { EMAIL_COLORS as c, FONT_STACK, emailButton, escapeHtml, renderEmail } from './layout';
+import { EMAIL_COLORS as c, FONT_STACK, emailButton, escapeHtml, renderEmail } from './email-shell';
 
 export const ADMIN_LOGIN_LINK_MINUTES = 5;
 

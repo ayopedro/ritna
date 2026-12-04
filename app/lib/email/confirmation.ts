@@ -4,7 +4,7 @@ import type {
   PreorderRecord,
 } from '@/app/lib/types';
 import { RESEND_EMAIL_URL } from '@/app/lib/constants';
-import { EMAIL_COLORS as c, FONT_STACK, MONO_STACK, escapeHtml, renderEmail } from './layout';
+import { EMAIL_COLORS as c, FONT_STACK, MONO_STACK, escapeHtml, renderEmail } from './email-shell';
 
 export function buildConfirmationEmail(
   order: PreorderRecord,
