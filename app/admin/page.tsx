@@ -122,7 +122,7 @@ export default function AdminPage() {
 
       <div className='lg:pl-64'>
         {/* Top bar */}
-        <header className='sticky top-0 z-20 border-b border-slate-200/70 bg-white/80 backdrop-blur-xl'>
+        <header className='sticky top-0 z-20 border-b border-slate-200/70 bg-white'>
           <div className='mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8'>
             <div className='flex items-center gap-2 lg:hidden'>
               <span className='grid h-8 w-8 place-items-center rounded-lg bg-linear-to-br from-blue-600 to-indigo-600 text-xs font-bold text-white'>R</span>
