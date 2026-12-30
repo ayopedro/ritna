@@ -12,6 +12,7 @@ export async function adminSession(context: BrowserContext) {
     import { adminUsers, adminSessions } from './app/lib/db/schema';
     const [user] = await db.insert(adminUsers).values({ email: process.argv[1] }).returning();
     await db.insert(adminSessions).values({ adminId: user.id, tokenHash: process.argv[2], expiresAt: new Date(Date.now() + 600000) });
+    await db.$client.end();
   `, email, tokenHash], { stdio: 'pipe' });
   await context.addCookies([{ name: 'ritna_admin_session', value: token, domain: 'localhost', path: '/', httpOnly: true, sameSite: 'Lax' }]);
   return () => {
@@ -20,6 +21,7 @@ export async function adminSession(context: BrowserContext) {
       import { db } from './app/lib/db';
       import { adminUsers } from './app/lib/db/schema';
       await db.delete(adminUsers).where(eq(adminUsers.email, process.argv[1]));
+      await db.$client.end();
     `, email], { stdio: 'pipe' });
   };
 }
@@ -39,6 +41,7 @@ export async function adminLoginLink(context: BrowserContext) {
       const [session] = await db.select().from(adminSessions).where(eq(adminSessions.tokenHash, process.argv[1]));
       await db.insert(adminLoginTokens).values({ adminId: session.adminId, tokenHash: process.argv[2], expiresAt: new Date(Date.now() + 300000) });
       await db.delete(adminSessions).where(eq(adminSessions.tokenHash, process.argv[1]));
+      await db.$client.end();
     `, sessionHash, tokenHash], { stdio: 'pipe' });
     await context.clearCookies();
     return { token, cleanup };

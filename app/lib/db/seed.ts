@@ -66,4 +66,4 @@ async function main() {
 main().catch((error) => {
   logError('database.seed_failed', error);
   process.exitCode = 1;
-});
+}).finally(() => db.$client.end());

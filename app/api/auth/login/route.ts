@@ -1,4 +1,4 @@
-import { and, eq, lt, or, isNull, sql } from 'drizzle-orm';
+import { and, eq, lt, or, isNull } from 'drizzle-orm';
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { withApi } from '@/app/lib/api/handler';
@@ -41,7 +41,7 @@ export const POST = withApi('/api/auth/login', async (request) => {
     } catch {
       await db.transaction(async (tx) => {
         await tx.delete(adminLoginTokens).where(eq(adminLoginTokens.tokenHash, tokenHash));
-        await tx.update(adminUsers).set({ lastLoginRequestedAt: null }).where(and(eq(adminUsers.id, admin.id), sql`${adminUsers.lastLoginRequestedAt} = ${now}`));
+        await tx.update(adminUsers).set({ lastLoginRequestedAt: null }).where(and(eq(adminUsers.id, admin.id), eq(adminUsers.lastLoginRequestedAt, now)));
       });
       return NextResponse.json({ message: 'Unable to send a login email. Please try again.' }, { status: 502 });
     }

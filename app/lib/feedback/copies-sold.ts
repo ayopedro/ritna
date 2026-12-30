@@ -1,6 +1,7 @@
 import { eq, sum } from 'drizzle-orm';
 import { db } from '@/app/lib/db';
 import { orderItems, orders } from '@/app/lib/db/schema';
+import { logError } from '@/app/lib/logger';
 
 /** Below this many paid copies the public figure is hidden. */
 export const COPIES_SOLD_MINIMUM = 50;
@@ -29,8 +30,9 @@ export async function getCopiesSoldMilestone() {
       .innerJoin(orders, eq(orderItems.orderId, orders.id))
       .where(eq(orders.paymentStatus, 'succeeded'));
     return copiesSoldMilestone(row?.copies ?? 0);
-  } catch {
+  } catch (error) {
     // The landing page must render even if the count can't be read.
+    logError('landing.copies_sold_failed', error);
     return null;
   }
 }
