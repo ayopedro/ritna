@@ -30,7 +30,7 @@ function dayKey(date: Date) {
 
 /**
  * Drizzle builders are lazy, so they can be declared together and run one at a
- * time: a Bun SQL transaction holds one connection and stalls on concurrent queries.
+ * time: a transaction holds one connection, so there is nothing to gain from sending them together.
  */
 async function inOrder<const T extends readonly unknown[]>(
   queries: T,

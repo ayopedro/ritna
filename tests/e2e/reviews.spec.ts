@@ -8,6 +8,7 @@ function removeReviews(marker: string) {
     import { db } from './app/lib/db';
     import { feedback } from './app/lib/db/schema';
     await db.delete(feedback).where(like(feedback.comment, '%' + process.argv[1] + '%'));
+    await db.$client.end();
   `, marker], { stdio: 'pipe' });
 }
 

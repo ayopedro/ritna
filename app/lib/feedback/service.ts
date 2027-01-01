@@ -2,7 +2,7 @@ import { and, desc, eq, gt, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { db } from '@/app/lib/db';
 import { customers, feedback, orders } from '@/app/lib/db/schema';
-import { log } from '@/app/lib/logger';
+import { log, logError } from '@/app/lib/logger';
 
 /** One review per email every 10 minutes, and at most 5 reviews an hour from one network address. */
 const EMAIL_COOLDOWN_MS = 10 * 60_000;
@@ -96,7 +96,8 @@ export async function listApprovedFeedback(limit = 6) {
       .where(eq(feedback.status, 'approved'))
       .orderBy(desc(feedback.reviewedAt), desc(feedback.createdAt))
       .limit(limit);
-  } catch {
+  } catch (error) {
+    logError('feedback.approved_list_failed', error);
     return [];
   }
 }
@@ -109,7 +110,8 @@ export async function approvedRatingSummary() {
       .from(feedback)
       .where(eq(feedback.status, 'approved'));
     return row && row.count > 0 && row.average !== null ? { count: row.count, average: row.average } : null;
-  } catch {
+  } catch (error) {
+    logError('feedback.rating_summary_failed', error);
     return null;
   }
 }

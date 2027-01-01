@@ -40,6 +40,11 @@ test('magic links, session revocation, private book mutations and checkout enfor
   process.env.ADMIN_EMAIL_FROM = 'test@example.com';
   [ { id: adminId } ] = await db.insert(adminUsers).values({ email }).returning({ id: adminUsers.id });
   [ { id: bookId } ] = await db.insert(books).values({ title: 'Auth test book', price: 100, available: true, type: 'softcover' }).returning({ id: books.id });
+  // A failed email clears the cooldown, so the admin can try again at once.
+  globalThis.fetch = (async () => new Response(null, { status: 500 })) as unknown as typeof fetch;
+  expect((await login(request('/api/auth/login', { email }))).status).toBe(502);
+  const [unsent] = await db.select().from(adminUsers).where(eq(adminUsers.id, adminId));
+  expect(unsent.lastLoginRequestedAt).toBeNull();
   let sent = 0;
   let linkToken = '';
   globalThis.fetch = (async (_url, options) => {
