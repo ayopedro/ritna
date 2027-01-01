@@ -20,7 +20,7 @@ export const customerOrderStats = new QueryBuilder()
     orderCount: sql<number>`count(*)::int`.as('order_count'),
     paidOrders: sql<number>`(count(*) filter (where ${orders.paymentStatus} = 'succeeded'))::int`.as('paid_orders'),
     totalSpent: sql<number>`coalesce(sum(${orders.totalAmount}) filter (where ${orders.paymentStatus} = 'succeeded'), 0)::int`.as('total_spent'),
-    lastOrderAt: sql<string>`max(${orders.createdAt})`.as('last_order_at'),
+    lastOrderAt: sql<string>`max(${orders.createdAt})`.mapWith((value: string) => new Date(value).toISOString()).as('last_order_at'),
   })
   .from(orders)
   .groupBy(orders.customerId)

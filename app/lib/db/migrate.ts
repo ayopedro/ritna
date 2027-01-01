@@ -1,7 +1,7 @@
 import { log, logError } from '../logger';
-import { SQL } from 'bun';
-import { drizzle } from 'drizzle-orm/bun-sql';
-import { migrate } from 'drizzle-orm/bun-sql/migrator';
+import postgres from 'postgres';
+import { drizzle } from 'drizzle-orm/postgres-js';
+import { migrate } from 'drizzle-orm/postgres-js/migrator';
 import * as schema from './schema';
 
 const databaseUrl = process.env.DATABASE_URL;
@@ -16,7 +16,7 @@ async function runMigrations() {
   let currentRetry = 0;
 
   while (currentRetry < maxRetries) {
-    const client = new SQL(databaseUrl!);
+    const client = postgres(databaseUrl!, { max: 1, onnotice: () => {} });
     const db = drizzle({ client, schema });
 
     try {
